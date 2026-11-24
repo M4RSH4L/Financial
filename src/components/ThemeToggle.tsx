@@ -1,10 +1,14 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { getDictionary } from "@/src/data/translations";
+import { useLanguage } from "./LanguageProvider";
 import { useTheme } from "./ThemeProvider";
 
 export function ThemeToggle() {
   const { theme, mounted, toggleTheme } = useTheme();
+  const { locale } = useLanguage();
+  const { themeToggle } = getDictionary(locale);
   const isDark = mounted && theme === "dark";
 
   return (
@@ -12,8 +16,8 @@ export function ThemeToggle() {
       type="button"
       role="switch"
       aria-checked={isDark}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? themeToggle.toLight : themeToggle.toDark}
+      title={isDark ? themeToggle.toLight : themeToggle.toDark}
       onClick={toggleTheme}
       className="relative inline-flex items-center justify-between w-[62px] h-9 rounded-full p-1 bg-[#F2F3F6] dark:bg-[#1E2433] border border-black/8 dark:border-white/12 transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#165DFF]"
     >

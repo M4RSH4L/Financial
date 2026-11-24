@@ -2,28 +2,33 @@
 
 import { useState } from "react";
 import type { BlogPost } from "@/src/data/blog-posts";
+import { getDictionary } from "@/src/data/translations";
 import { BlogCard } from "./BlogSection";
+import { useLanguage } from "./LanguageProvider";
 
 const CATEGORIES: ("All" | BlogPost["category"])[] = [
   "All",
-  "Budgeting",
-  "Treasury",
-  "Strategy",
+  "Acquisition & Funnel",
+  "Retention & LTV",
+  "Omnichannel & Expansion",
 ];
 
-export function BlogCatalogClient({ posts }: { posts: BlogPost[] }) {
+export function BlogCatalogClient({ posts }: { posts?: BlogPost[] }) {
+  const { locale } = useLanguage();
+  const { blog } = getDictionary(locale);
   const [selected, setSelected] = useState<(typeof CATEGORIES)[number]>("All");
 
+  const localizedPosts = blog.posts ?? posts ?? [];
   const filtered =
     selected === "All"
-      ? posts
-      : posts.filter((post) => post.category === selected);
+      ? localizedPosts
+      : localizedPosts.filter((post) => post.category === selected);
 
   return (
     <div>
       <div
         role="tablist"
-        aria-label="Filter articles by category"
+        aria-label={blog.filterAria}
         className="flex flex-wrap items-center justify-center gap-2"
       >
         {CATEGORIES.map((category) => (
@@ -39,7 +44,7 @@ export function BlogCatalogClient({ posts }: { posts: BlogPost[] }) {
                 : "bg-[#F7F7F7] dark:bg-[#141720] text-[#52525B] dark:text-[#A1A7B8] hover:text-[#131313] dark:hover:text-white border border-transparent dark:border-white/10"
             }`}
           >
-            {category}
+            {blog.categoryLabels[category]}
           </button>
         ))}
       </div>

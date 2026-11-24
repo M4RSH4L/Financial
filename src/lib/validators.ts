@@ -1,7 +1,12 @@
 export interface ContactFormInput {
   name: string;
   email: string;
+  role?: string;
   company?: string;
+  website?: string;
+  industry?: string;
+  monthlyRevenue?: string;
+  channels?: string[];
   plan?: string;
   message: string;
 }
@@ -36,8 +41,29 @@ export function validateContactForm(input: ContactFormInput): ValidationResult {
     errors.email = emailError;
   }
 
+  if (input.role !== undefined && input.role.trim().length < 2) {
+    errors.role = "Please indicate your role.";
+  }
+
+  if (input.company !== undefined && input.company.trim().length < 2) {
+    errors.company = "Please enter your company name.";
+  }
+
+  if (input.industry !== undefined && !input.industry.trim()) {
+    errors.industry = "Please select your industry.";
+  }
+
+  if (input.monthlyRevenue !== undefined && !input.monthlyRevenue.trim()) {
+    errors.monthlyRevenue = "Please select an approximate monthly revenue range.";
+  }
+
+  if (input.channels !== undefined && input.channels.length === 0) {
+    errors.channels = "Please select at least one current sales channel.";
+  }
+
   if (!input.message.trim() || input.message.trim().length < 10) {
-    errors.message = "Please share a short note about your goals (at least 10 characters).";
+    errors.message =
+      "Please describe your main commercial challenge (at least 10 characters).";
   }
 
   return {

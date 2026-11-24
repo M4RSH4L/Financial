@@ -2,7 +2,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
-  category: "Budgeting" | "Treasury" | "Strategy";
+  category: "Acquisition & Funnel" | "Retention & LTV" | "Omnichannel & Expansion";
   publishedAt: string;
   readTime: string;
   author: {
@@ -13,6 +13,7 @@ export interface BlogPost {
   coverImage: string;
   coverAlt: string;
   seoKeywords: string[];
+  verifiedMetricBadge: string;
   sections: {
     heading: string;
     paragraphs: string[];
@@ -21,113 +22,115 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "the-ultimate-guide-to-budgeting-in-2026",
-    title: "The Ultimate Guide to Budgeting in 2026",
+    slug: "optimizacion-omnicanal-ecommerce-y-mercado-libre",
+    title: "Omnicanalidad real: cómo coordinar Ecommerce, Mercado Libre y canales físicos sin perder margen",
     excerpt:
-      "In today's fast-paced digital landscape, scalable cloud analytics has transformed how growing teams plan capital, track burn, and forecast revenue.",
-    category: "Budgeting",
+      "Por qué las operaciones que gestionan tienda propia, marketplaces y sucursales como compartimentos estancos frenan su rentabilidad comercial y cómo estructurarlas.",
+    category: "Omnichannel & Expansion",
     publishedAt: "2026-10-14",
-    readTime: "6 min read",
+    readTime: "Lectura ejecutiva · 5 min",
     author: {
-      name: "Claire Vance",
-      role: "Head of Financial Strategy",
-      avatar: "/images/avatar-woman.jpg",
+      name: "Ronan Lavorato",
+      role: "Revenue Growth & Commercial Strategy",
+      avatar: "/images/about-portrait.jpg",
     },
-    coverImage: "/images/blog-budgeting.jpg",
-    coverAlt: "Smiling finance lead reviewing mobile budget metrics outdoors",
+    coverImage: "/images/hero-sky.jpg",
+    coverAlt: "Arquitectura comercial omnicanal — Ronan Lavorato",
     seoKeywords: [
-      "business budgeting guide",
-      "rolling financial forecast",
-      "SaaS expense tracking",
+      "omnicanalidad ecommerce",
+      "estrategia comercial Mercado Libre",
+      "rentabilidad multicanal",
     ],
+    verifiedMetricBadge: "Ecommerce · Mercado Libre · Retail",
     sections: [
       {
-        heading: "Why Static Annual Budgets Break Down",
+        heading: "El costo oculto de operar canales desconectados",
         paragraphs: [
-          "Traditional spreadsheets freeze assumptions once a year and drift out of date within weeks. As customer acquisition costs and infrastructure usage fluctuate, finance leaders need continuous visibility rather than quarterly post-mortems.",
-          "Modern operating budgets connect live bank feeds, payroll, and SaaS subscriptions into a single rolling forecast so leadership can model hiring or expansion scenarios before committing capital.",
+          "En muchas empresas en crecimiento, Mercado Libre, el ecommerce propio y el equipo comercial o retail físico compiten por el mismo inventario con políticas de precios contradictorias y sin trazabilidad del cliente.",
+          "El resultado habitual es crecimiento de facturación bruta acompañado de erosión de margen neto: comisiones, costos logísticos y pauta mal atribuida absorben la rentabilidad operativa.",
         ],
       },
       {
-        heading: "Three Pillars of a Resilient Operating Plan",
+        heading: "Arquitectura comercial multicanal orientada a rentabilidad",
         paragraphs: [
-          "First, separate committed fixed overhead from variable growth spend. When every department tags expenditures consistently, variance reviews take minutes instead of days.",
-          "Second, establish automated threshold alerts at 75% and 90% of category allocations. Early warnings prevent surprise end-of-quarter overruns and empower department heads to adjust mid-cycle.",
-          "Third, review unit economics monthly alongside cash runway. Combining revenue cohort retention with real-time burn rate turns finance into a strategic partner across the organization.",
+          "Cada canal cumple un rol específico dentro del sistema comercial. Los marketplaces aportan rotación y captación de demanda activa; la tienda propia y el vínculo directo construyen marca, datos propios y margen en la recompra.",
+          "Unificar gobierno de catálogo, precios diferenciados por estructura de costos, disponibilidad de stock y captura de clientes para ciclos posteriores de fidelización transforma canales aislados en una operación escalable.",
         ],
       },
     ],
   },
   {
-    slug: "how-to-build-an-emergency-fund-without-feeling-deprived",
-    title: "How to Build an Emergency Fund Without Feeling Deprived",
+    slug: "desarrollo-y-performance-de-equipos-comerciales",
+    title: "De esfuerzos individuales a sistemas de conversión: cómo escalar equipos comerciales",
     excerpt:
-      "An operational reserve is your safety net when unexpected expenses arrive—from supply chain shifts to sudden equipment or market changes.",
-    category: "Treasury",
+      "Claves operativas extraídas de capacitar a más de 1.000 vendedores y closers y liderar más de 2.000 sesiones de coaching comercial.",
+    category: "Acquisition & Funnel",
     publishedAt: "2026-09-28",
-    readTime: "5 min read",
+    readTime: "Lectura ejecutiva · 6 min",
     author: {
-      name: "Marcus Reid",
-      role: "Treasury Lead",
-      avatar: "/images/avatar-man.jpg",
+      name: "Ronan Lavorato",
+      role: "Revenue Growth & Commercial Strategy",
+      avatar: "/images/about-portrait.jpg",
     },
-    coverImage: "/images/blog-emergency.jpg",
-    coverAlt: "Smiling woman along a sunlit coastal highway symbolizing financial freedom",
+    coverImage: "/images/pricing-meadow.jpg",
+    coverAlt: "Performance comercial y conversión — Ronan Lavorato",
     seoKeywords: [
-      "emergency cash reserve",
-      "treasury liquidity management",
-      "business runway buffer",
+      "conversión comercial",
+      "capacitación de closers",
+      "procesos de ventas y CRM",
     ],
+    verifiedMetricBadge: "+1.000 closers capacitados · +2.000 sesiones de coaching",
     sections: [
       {
-        heading: "Automating Liquidity Without Slowing Growth",
+        heading: "Por qué invertir más en leads no corrige un embudo roto",
         paragraphs: [
-          "Building a cash buffer often fails when teams treat reserves as an afterthought. By sweeping a fixed percentage of weekly net collections into a dedicated reserve account, liquidity compounds quietly alongside daily operations.",
-          "Rather than imposing abrupt spending freezes, consistent micro-allocations protect working capital while preserving momentum on high-ROI initiatives.",
+          "Cuando una operación comercial se estanca, la reacción más frecuente es exigir más presupuesto publicitario. Sin embargo, al auditar el CRM y las conversaciones reales, la mayor pérdida suele estar en tiempos lentos de contacto, falta de calificación y seguimiento inconsistente.",
+          "Sin un proceso definido ni indicadores por etapa, duplicar el flujo de leads solo duplica la ineficiencia y eleva el costo de adquisición.",
         ],
       },
       {
-        heading: "Sizing Your Target Reserve",
+        heading: "Procesos, CRM, psicología de compra y entrenamiento continuo",
         paragraphs: [
-          "Most agile companies target three to six months of core operating obligations—covering payroll, hosting, and essential vendor contracts. High-seasonality businesses benefit from extending toward six months ahead of slower quarters.",
-          "With automated cash-flow projections inside Catalis, teams can visualize exact runway coverage and test downside scenarios effortlessly.",
+          "Escalar un equipo comercial requiere cuatro elementos trabajando juntos: etapas claras en el CRM, criterios objetivos de calificación, argumentos construidos sobre la psicología real de decisión del comprador y auditoría constante de ejecución.",
+          "El coaching comercial basado en datos —tasa de contacto, conversión a reunión, propuesta y cierre— permite profesionalizar el rendimiento del equipo y reducir la dependencia del fundador.",
         ],
       },
     ],
   },
   {
-    slug: "the-5-most-common-financial-mistakes-businesses-make",
-    title: "The 5 Most Common Financial Mistakes Businesses Make",
+    slug: "adquisicion-rentable-recompra-y-apertura-de-mercados",
+    title: "Retención, recompra y expansión: la ecuación que sostiene el crecimiento rentable",
     excerpt:
-      "Many promising companies stumble not because they lack great products or customers, but because blind spots in cash timing erode their margins.",
-    category: "Strategy",
+      "Cómo combinar adquisición eficiente con ciclos automatizados de LTV y criterios sólidos para abrir nuevos mercados internacionales.",
+    category: "Retention & LTV",
     publishedAt: "2026-09-12",
-    readTime: "7 min read",
+    readTime: "Lectura ejecutiva · 6 min",
     author: {
-      name: "Claire Vance",
-      role: "Head of Financial Strategy",
-      avatar: "/images/avatar-woman.jpg",
+      name: "Ronan Lavorato",
+      role: "Revenue Growth & Commercial Strategy",
+      avatar: "/images/about-portrait.jpg",
     },
-    coverImage: "/images/blog-mistakes.jpg",
-    coverAlt: "Two smiling business founders walking outdoors in camel jackets",
+    coverImage: "/images/hero-sky.jpg",
+    coverAlt: "Retención, LTV y expansión internacional — Ronan Lavorato",
     seoKeywords: [
-      "common business financial mistakes",
-      "cash flow timing",
-      "SaaS unit economics",
+      "retención y recompra",
+      "optimización de LTV",
+      "expansión comercial internacional",
     ],
+    verifiedMetricBadge: "+15 mercados · +USD 400K facturación directa",
     sections: [
       {
-        heading: "Confusing Revenue Recognition with Cash Flow",
+        heading: "La recompra como motor de margen y capacidad de inversión",
         paragraphs: [
-          "Booked annual contracts look impressive on paper, yet delayed invoice collection or upfront delivery costs can still squeeze operating cash. Always track net cash conversion alongside top-line bookings.",
-          "Automated aging reminders and clear payment terms eliminate silent working-capital leaks before they compound.",
+          "En mercados competitivos donde los costos publicitarios suben año tras año, las empresas que solo ganan dinero en la primera transacción ven limitada su capacidad de escalar.",
+          "Activar estrategias de lifecycle marketing, segmentación por frecuencia/consumo, reactivación de inactivos y cross-selling eleva el LTV y financia una adquisición mucho más competitiva.",
         ],
       },
       {
-        heading: "Letting Unmonitored Subscriptions Multiply",
+        heading: "Qué validar antes de abrir un nuevo mercado",
         paragraphs: [
-          "Decentralized purchasing speeds up teams, but duplicate tools and unused seats quietly drain thousands per month. Centralizing spend visibility surfaces redundancies immediately.",
-          "Pairing clear approval workflows with real-time reporting keeps teams fast while protecting gross margins.",
+          "Expandir operaciones a nuevos países requiere más que traducir anuncios: exige validar unit economics locales, logística o entrega, medios de pago, adaptación cultural del proceso de venta y gobernanza de KPIs.",
+          "Una estructura comercial ordenada en el mercado principal es la base indispensable para replicar resultados en nuevas geografías sin perder control operativo.",
         ],
       },
     ],

@@ -75,23 +75,24 @@ export function ScrollRevealHeading({
       className={`font-display font-normal tracking-[-0.025em] [text-wrap:balance] ${className}`}
     >
       {tokens.map((token, idx) => (
-        <span
-          key={token.key}
-          style={{
-            transitionDelay: immediate ? "0ms" : `${Math.min(idx * 35, 420)}ms`,
-          }}
-          className={`inline-block transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            revealed
-              ? "opacity-100 translate-y-0"
-              : `${unrevealedOpacity} translate-y-1`
-          }`}
-        >
-          {token.italic ? (
-            <em className="italic font-normal">{token.word}</em>
-          ) : (
-            token.word
-          )}
-          {idx < tokens.length - 1 ? "\u00A0" : ""}
+        <span key={token.key}>
+          <span
+            style={{
+              transitionDelay: immediate ? "0ms" : `${Math.min(idx * 35, 420)}ms`,
+            }}
+            className={`inline-block transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              revealed
+                ? "opacity-100 translate-y-0"
+                : `${unrevealedOpacity} translate-y-1`
+            }`}
+          >
+            {token.italic ? (
+              <em className="italic font-normal">{token.word}</em>
+            ) : (
+              token.word
+            )}
+          </span>
+          {idx < tokens.length - 1 ? " " : ""}
         </span>
       ))}
     </Tag>

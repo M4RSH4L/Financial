@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_CONFIG, PRICING_CONTENT } from "@/src/data/site-content";
+import { SITE_CONFIG, SERVICES_CONTENT } from "@/src/data/site-content";
 import type { BlogPost } from "@/src/data/blog-posts";
 
 export function getBaseUrl(): string {
@@ -71,17 +71,22 @@ export function buildOrganizationJsonLd() {
   const baseUrl = getBaseUrl();
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "Person",
     name: SITE_CONFIG.brandName,
-    legalName: SITE_CONFIG.legalName,
+    jobTitle: SITE_CONFIG.tagline,
+    description: SITE_CONFIG.defaultDescription,
     url: baseUrl,
-    email: SITE_CONFIG.contactEmail,
-    telephone: SITE_CONFIG.contactPhone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: SITE_CONFIG.officeLocation,
-      addressCountry: "US",
-    },
+    image: `${baseUrl}${SITE_CONFIG.portraitImage}`,
+    knowsAbout: [
+      "Revenue Growth",
+      "Commercial Strategy",
+      "Customer Acquisition",
+      "Sales Conversion",
+      "Customer Retention & LTV",
+      "Omnichannel & Ecommerce",
+      "Mercado Libre",
+      "International Market Expansion",
+    ],
   };
 }
 
@@ -89,19 +94,23 @@ export function buildSoftwareApplicationJsonLd() {
   const baseUrl = getBaseUrl();
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: SITE_CONFIG.brandName,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "Web",
+    "@type": "ProfessionalService",
+    name: `${SITE_CONFIG.brandName} | ${SITE_CONFIG.tagline}`,
     url: baseUrl,
     description: SITE_CONFIG.defaultDescription,
-    offers: PRICING_CONTENT.plans.map((plan) => ({
-      "@type": "Offer",
-      name: plan.name,
-      price: plan.monthlyPrice.toFixed(2),
-      priceCurrency: "USD",
-      url: `${baseUrl}/pricing`,
-    })),
+    areaServed: "International",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Revenue Growth & Commercial Strategy Services",
+      itemListElement: SERVICES_CONTENT.items.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+        },
+      })),
+    },
   };
 }
 
@@ -121,7 +130,7 @@ export function buildBlogPostingJsonLd(post: BlogPost) {
       jobTitle: post.author.role,
     },
     publisher: {
-      "@type": "Organization",
+      "@type": "Person",
       name: SITE_CONFIG.brandName,
     },
     mainEntityOfPage: {

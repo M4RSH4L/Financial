@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/src/components/Footer";
 import { JsonLd } from "@/src/components/JsonLd";
+import { LanguageProvider } from "@/src/components/LanguageProvider";
 import { Navbar } from "@/src/components/Navbar";
 import { ThemeProvider } from "@/src/components/ThemeProvider";
 import { SITE_CONFIG } from "@/src/data/site-content";
@@ -73,7 +74,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en"
+      lang="es"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${cormorant.variable} ${jakarta.variable}`}
@@ -83,10 +84,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen flex flex-col bg-white dark:bg-[#0B0D12] text-[#131313] dark:text-[#F4F5F8] transition-colors duration-200">
         <ThemeProvider>
-          <JsonLd data={buildOrganizationJsonLd()} />
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <LanguageProvider>
+            <JsonLd data={buildOrganizationJsonLd()} />
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

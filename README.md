@@ -1,19 +1,22 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Ronan Lavorato | Revenue Growth & Commercial Strategy
 
-# Run and deploy your AI Studio app
+Sitio web ejecutivo y funnel de calificación comercial B2B construido con Next.js, React, TypeScript y Tailwind CSS.
 
-This contains everything you need to run your app locally.
-https://ai.studio/apps/78532799-31c4-41d3-ba0f-b010855d46e8
+## Desarrollo local
 
-## Run Locally
+1. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+2. Configurar variables de entorno (opcional, usando `.env.example` como referencia en `.env.local`).
+3. Iniciar servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
 
-**Prerequisites:**  Node.js
+## Scripts disponibles
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- `npm run dev` — Servidor de desarrollo en `http://localhost:3000`
+- `npm run lint` — Verificación estricta de tipos con TypeScript
+- `npm test` — Ejecución de tests unitarios
+- `npm run build` — Compilación optimizada de producción

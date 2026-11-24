@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 
 interface AnimatedCounterProps {
   target: number;
@@ -15,6 +16,7 @@ export function AnimatedCounter({
   suffix = "",
   className = "",
 }: AnimatedCounterProps) {
+  const { locale } = useLanguage();
   const [displayValue, setDisplayValue] = useState(target);
   const hasAnimatedRef = useRef(false);
   const ref = useRef<HTMLSpanElement | null>(null);
@@ -61,10 +63,15 @@ export function AnimatedCounter({
     return () => observer.disconnect();
   }, [target]);
 
+  const formatted =
+    displayValue >= 1000
+      ? displayValue.toLocaleString(locale === "es" ? "es-AR" : "en-US")
+      : String(displayValue);
+
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
       {prefix}
-      {displayValue}
+      {formatted}
       {suffix}
     </span>
   );

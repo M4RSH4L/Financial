@@ -53,11 +53,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       stored = null;
     }
-    const prefersDark =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    const initial = resolveInitialTheme(stored, prefersDark);
+    const initial = resolveInitialTheme(stored);
     themeRef.current = initial;
     setThemeState(initial);
     applyDocumentTheme(initial);
