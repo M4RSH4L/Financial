@@ -14,9 +14,14 @@ export interface StatMetric {
 
 export interface ProblemItem {
   id: string;
-  title: string;
+  company: string;
+  sector: string;
+  visualType: "lqmtm" | "kodland" | "rts" | "algonova";
+  image: string;
+  secondaryImage?: string;
+  imageAlt: string;
+  metrics: string[];
   description: string;
-  icon: "trendingDown" | "filter" | "unlink" | "repeat" | "gauge" | "users";
 }
 
 export interface ServiceAreaItem {
@@ -39,14 +44,15 @@ export interface MethodologyStepItem {
 export interface TechStackCategory {
   id:
     | "analytics"
-    | "crm"
-    | "advertising"
     | "ecommerce"
-    | "ai"
-    | "infrastructure";
+    | "advertising"
+    | "retention"
+    | "funnel"
+    | "mindset";
   category: string;
   role: string;
   tools: string[];
+  isChallengeCard?: boolean;
 }
 
 export interface ExpansionPillar {
@@ -189,12 +195,12 @@ export const METRICS_CONTENT = {
     },
     {
       id: "direct-revenue",
-      value: 400,
-      prefix: "+USD ",
-      suffix: "K",
-      label: "Facturación directa generada",
+      value: 3,
+      prefix: "+",
+      suffix: "M USD",
+      label: "Facturación generada",
       context:
-        "Ingresos generados directamente en gestión y cierres comerciales propios (sin mezclar facturación administrada de clientes).",
+        "Más de USD 3 millones generados en operaciones comerciales, cierres y escalamiento de ventas.",
     },
     {
       id: "trained-closers",
@@ -216,60 +222,76 @@ export const METRICS_CONTENT = {
 } as const;
 
 export const PROBLEMS_CONTENT = {
-  kicker: "Problemas empresariales",
-  headlinePrefix: "Fricciones que frenan la",
+  kicker: "Resultados en operaciones reales",
+  headlinePrefix: "Impacto comprobado en",
   headlineItalic: "facturación",
-  headlineSuffix: "y erosionan el margen",
+  headlineSuffix: "equipos y expansión",
   subtitle:
-    "Incluso empresas con tracción comercial y producto validado pierden rentabilidad cuando su operación crece sin arquitectura comercial unificada.",
+    "Casos reales liderando aceleración de ingresos, apertura de canales digitales, estructuración de equipos comerciales y automatización con IA.",
   backdropImage: "/images/hero-sky.jpg",
-  backdropAlt: "Fondo atmosférico de la sección de problemas comerciales",
+  backdropAlt: "Fondo atmosférico de la sección de resultados comprobados",
   cta: {
-    label: "Analizar mi operación comercial",
+    label: "Evaluar oportunidades de crecimiento",
     href: "/#evaluacion",
   },
   items: [
     {
-      id: "stagnant-revenue",
-      title: "Estancamiento de facturación",
+      id: "lqmtm",
+      company: "Lo Que Mastica Tu Mascota",
+      sector: "Retail · Cadena de Pet Shops & Ecommerce",
+      visualType: "lqmtm",
+      image: "/images/cases/lqmtm-logo.png",
+      imageAlt: "Lo Que Mastica Tu Mascota — Cadena de Pet Shops",
+      metrics: [
+        "ARS 700M → 1.000M en 3 meses",
+        "ARS 50M / mes en Mercado Libre",
+      ],
       description:
-        "Ventas amesetadas sin previsibilidad mensual ni palancas claras para abrir nuevos tramos de ingresos rentables.",
-      icon: "trendingDown",
+        "Escalamiento de la facturación de la cadena de ARS 700 millones a ARS 1.000 millones en 3 meses, junto con la apertura desde cero del canal Mercado Libre alcanzando ARS 50 millones de facturación en un solo mes.",
     },
     {
-      id: "low-conversion",
-      title: "Baja conversión en el embudo",
+      id: "kodland",
+      company: "Kodland",
+      sector: "EdTech Internacional",
+      visualType: "kodland",
+      image: "/images/cases/kodland.png",
+      imageAlt: "Kodland — Plataforma internacional de educación tecnológica",
+      metrics: [
+        "4 equipos desarrollados",
+        "Onboarding + equipo desde cero",
+      ],
       description:
-        "Inversión en captación que genera consultas u oportunidades, pero se diluye por falta de proceso comercial, velocidad de respuesta o seguimiento.",
-      icon: "filter",
+        "Desarrollo y consolidación de 4 equipos comerciales, reestructuración integral del proceso de onboarding y puesta en marcha operativa de un equipo completo creado desde cero.",
     },
     {
-      id: "disconnected-channels",
-      title: "Canales desconectados",
+      id: "rocket-tech-school",
+      company: "Rocket Tech School",
+      sector: "EdTech · Expansión & Ventas B2B",
+      visualType: "rts",
+      image: "/images/cases/rts-logo.png",
+      secondaryImage: "/images/cases/rts-hero.png",
+      imageAlt: "Rocket Tech School — Academia online internacional",
+      metrics: [
+        "Apertura en 7 países",
+        "Estructura B2B & Core Team",
+      ],
       description:
-        "Ecommerce propio, Mercado Libre, puntos físicos y equipo de ventas operando en silos sin estrategia coordinada de precios, stock ni cliente.",
-      icon: "unlink",
+        "Apertura y despliegue comercial en 7 países, reordenamiento de la estructura comercial B2B y reclutamiento directo del core team para sostener la expansión regional.",
     },
     {
-      id: "lack-of-repurchase",
-      title: "Falta de recompra y bajo LTV",
+      id: "algonova",
+      company: "Algonova",
+      sector: "EdTech · Retención, Procesos & IA",
+      visualType: "algonova",
+      image: "/images/cases/algonova.webp",
+      secondaryImage: "/images/cases/algonova-logo.svg",
+      imageAlt: "Algonova — Educación tecnológica internacional",
+      metrics: [
+        "2x facturación en retención",
+        "Automatización, IA & KPIs",
+      ],
       description:
-        "Dependencia constante de adquirir clientes nuevos porque no existen ciclos activos de retención, fidelización ni aumento de frecuencia.",
-      icon: "repeat",
-    },
-    {
-      id: "commercial-inefficiency",
-      title: "Ineficiencia comercial y de CAC",
-      description:
-        "Costos de adquisición crecientes, descuentos desordenados y decisiones tomadas sin visibilidad real sobre rentabilidad por canal.",
-      icon: "gauge",
-    },
-    {
-      id: "team-scaling",
-      title: "Dificultades para escalar equipos",
-      description:
-        "Resultados atados al fundador o a vendedores aislados, sin procesos estandarizados, KPIs claros ni estructura de liderazgo.",
-      icon: "users",
+        "Duplicación de la facturación en el área de retención integrando automatizaciones e inteligencia artificial, acompañada de la reestructuración de KPIs y un proceso operativo más simple y eficiente.",
     },
   ] satisfies ProblemItem[],
 } as const;
@@ -395,43 +417,44 @@ export const METHODOLOGY_CONTENT = {
     kicker: "Capacidad técnica aplicada al negocio",
     title: "Tecnologías e infraestructura para analizar, automatizar y escalar",
     subtitle:
-      "Herramientas que utilizo para integrar datos, acelerar implementaciones y profesionalizar la gestión comercial — al servicio de la facturación, no como fin en sí mismo.",
+      "Mis pilares técnicos y comerciales de base para cruzar datos, escalar canales de venta y maximizar la rentabilidad de todo el ciclo comercial.",
     categories: [
       {
         id: "analytics",
-        category: "Analytics & BI",
-        role: "Modelado de embudos, cohortes, tableros ejecutivos y rentabilidad.",
-        tools: ["Google Sheets", "Looker Studio", "Análisis de datos comerciales"],
-      },
-      {
-        id: "crm",
-        category: "CRM & Commercial Operations",
-        role: "Trazabilidad de pipeline, seguimiento de vendedores y procesos.",
-        tools: ["Odoo", "Sistemas CRM", "Gestión de operaciones comerciales"],
-      },
-      {
-        id: "advertising",
-        category: "Advertising & Acquisition",
-        role: "Captación de demanda cualificada y control de CAC / ROAS.",
-        tools: ["Meta Ads", "Google Ads"],
+        category: "Inteligencia de Negocio & Datos",
+        role: "Uso de bases de datos, diseño de KPIs y cruce de variables operativas para detectar oportunidades ocultas y crear nuevas estrategias comerciales.",
+        tools: ["Bases de Datos", "KPIs", "Cruce de Datos"],
       },
       {
         id: "ecommerce",
-        category: "Ecommerce & Marketplaces",
-        role: "Operación transaccional, catálogo, conversión y reputación.",
-        tools: ["Mercado Libre", "Plataformas Ecommerce"],
+        category: "Mercado Libre · Escala Comercial",
+        role: "Desarrollo y aceleración integral del canal desde el inicio hasta superar los +100 millones en facturación.",
+        tools: ["Mercado Libre", "De 0 a +100M", "Rentabilidad de Catálogo"],
       },
       {
-        id: "ai",
-        category: "AI & Automation",
-        role: "Automatización de flujos, análisis comercial y productividad.",
-        tools: ["Gemini", "Claude", "ChatGPT", "Automatización de procesos"],
+        id: "advertising",
+        category: "Meta Ads & Mercado Ads",
+        role: "Especialista en publicidad de performance en Meta Ads y Mercado Ads orientada a captación rentable y retorno medible.",
+        tools: ["Meta Ads", "Mercado Ads", "Performance & ROAS"],
       },
       {
-        id: "infrastructure",
-        category: "Development & Infrastructure",
-        role: "Desarrollo de activos comerciales rápidos, integraciones y datos.",
-        tools: ["Next.js", "React", "Vercel", "Supabase", "Railway"],
+        id: "retention",
+        category: "Retención, Recompra & Ciclo Completo",
+        role: "Especialista en productos recurrentes y lectura integral del ciclo comercial para extraer la máxima rentabilidad de cada cliente.",
+        tools: ["Recompra Recurrente", "Ciclo Completo", "Máxima Rentabilidad"],
+      },
+      {
+        id: "funnel",
+        category: "Sales Funnel Specialist",
+        role: "Arquitectura, diagnóstico y optimización del embudo comercial de punta a punta: captación, conversión, cierre y recurrencia.",
+        tools: ["Embudo Completo", "Sales Funnel", "Conversión End-to-End"],
+      },
+      {
+        id: "mindset",
+        category: "Más que con tecnologías, trabajo con las limitaciones humanas.",
+        role: "Las herramientas ordenan y aceleran, pero ningún software corrige la falta de decisión, proceso o liderazgo. Cuando un negocio se estanca, el techo rara vez es técnico: está en cómo decide y ejecuta.",
+        tools: ["Evaluar mi operación →"],
+        isChallengeCard: true,
       },
     ] satisfies TechStackCategory[],
   },
@@ -535,7 +558,7 @@ export const CASES_CONTENT = {
       intervention:
         "Integración de campañas de captación (Meta/Google Ads), flujos de retención y reactivación de cartera, y despliegue comercial en nuevos países.",
       evidenceNote: "Respaldado por trayectoria directa verificable",
-      verifiedHighlight: "+15 mercados internacionales · +USD 400K en facturación directa generada",
+      verifiedHighlight: "+15 mercados internacionales · +3M USD en facturación generada",
     },
   ] satisfies CaseExperienceItem[],
 } as const;

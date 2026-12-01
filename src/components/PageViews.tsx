@@ -5,13 +5,7 @@ import { useState } from "react";
 import {
   ArrowLeft,
   Check,
-  Filter,
-  Gauge,
   Globe2,
-  Repeat,
-  TrendingDown,
-  Unlink,
-  Users,
 } from "lucide-react";
 import {
   GlobalMarketsMapCard,
@@ -29,17 +23,99 @@ import { RollingButton } from "@/src/components/RollingButton";
 import { ScrollRevealHeading } from "@/src/components/ScrollRevealHeading";
 import { SectionKicker } from "@/src/components/SectionKicker";
 import { TestimonialsMarquee } from "@/src/components/TestimonialsMarquee";
-import { SITE_CONFIG, type CaseExperienceItem } from "@/src/data/site-content";
+import {
+  SITE_CONFIG,
+  type CaseExperienceItem,
+  type ProblemItem,
+} from "@/src/data/site-content";
 import { getDictionary } from "@/src/data/translations";
 
-const PROBLEM_ICONS = {
-  trendingDown: TrendingDown,
-  filter: Filter,
-  unlink: Unlink,
-  repeat: Repeat,
-  gauge: Gauge,
-  users: Users,
-};
+function CompanyCaseCover({ item }: { item: ProblemItem }) {
+  if (item.visualType === "lqmtm") {
+    return (
+      <div className="relative h-44 sm:h-48 w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#2B2626] via-[#352F2F] to-[#1D1919] flex items-center justify-center gap-4 px-5">
+        <div
+          aria-hidden="true"
+          className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-amber-400/15 blur-2xl"
+        />
+        <div className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white p-2 shadow-lg shrink-0 flex items-center justify-center">
+          <img
+            src={item.image}
+            alt={item.imageAlt}
+            className="w-full h-full object-contain"
+          />
+        </div>
+        <div className="relative z-10 text-left text-white">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-amber-300/90">
+            Pet Shop Chain · Retail &amp; MeLi
+          </div>
+          <div className="mt-1 font-display text-2xl sm:text-[26px] leading-[1.08] font-normal">
+            Lo Que Mastica Tu Mascota
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (item.visualType === "rts") {
+    return (
+      <div className="relative h-44 sm:h-48 w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#151521] via-[#1E1A34] to-[#2E1E5C] flex items-center justify-between px-6">
+        <div
+          aria-hidden="true"
+          className="absolute right-6 top-1/2 -translate-y-1/2 w-40 h-40 rounded-full bg-[#7C3AED]/30 blur-2xl"
+        />
+        <img
+          src={item.image}
+          alt={item.imageAlt}
+          className="relative z-10 h-9 sm:h-10 w-auto max-w-[54%] object-contain"
+        />
+        {item.secondaryImage && (
+          <img
+            src={item.secondaryImage}
+            alt=""
+            aria-hidden="true"
+            className="relative z-10 h-40 sm:h-44 w-auto object-contain translate-y-2"
+          />
+        )}
+      </div>
+    );
+  }
+
+  if (item.visualType === "algonova") {
+    return (
+      <div className="relative h-44 sm:h-48 w-full overflow-hidden rounded-[18px] bg-[#EDE9FE]">
+        <img
+          src={item.image}
+          alt={item.imageAlt}
+          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+        />
+        {item.secondaryImage && (
+          <div className="absolute bottom-3.5 left-3.5 rounded-xl bg-white/95 backdrop-blur-sm px-3 py-1.5 shadow-md">
+            <img
+              src={item.secondaryImage}
+              alt="Algonova"
+              className="h-5 w-auto object-contain"
+            />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative h-44 sm:h-48 w-full overflow-hidden rounded-[18px] bg-[#E8FF7A]">
+      <img
+        src={item.image}
+        alt={item.imageAlt}
+        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+    </div>
+  );
+}
 
 const CASE_AREAS: ("All" | CaseExperienceItem["area"])[] = [
   "All",
@@ -215,26 +291,42 @@ export function HomePageView() {
               </p>
             </div>
 
-            <div className="mt-12 mx-auto max-w-[1200px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {problems.items.map((problem) => {
-                const Icon = PROBLEM_ICONS[problem.icon];
-                return (
-                  <article
-                    key={problem.id}
-                    className="rounded-[24px] bg-white dark:bg-[#141720] dark:border dark:border-white/10 p-6 sm:p-7 shadow-[0_18px_40px_rgba(10,37,80,0.08)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:-translate-y-1"
-                  >
-                    <div className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#EEF4FF] dark:bg-[#165DFF]/20 text-[#165DFF] dark:text-[#5B92FF]">
-                      <Icon size={20} aria-hidden="true" />
+            <div className="mt-12 mx-auto max-w-[1120px] grid grid-cols-1 md:grid-cols-2 gap-6">
+              {problems.items.map((item) => (
+                <article
+                  key={item.id}
+                  className="group flex flex-col justify-between rounded-[26px] bg-white dark:bg-[#141720] dark:border dark:border-white/10 p-4 sm:p-5 shadow-[0_18px_40px_rgba(10,37,80,0.1)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.4)] transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <div>
+                    <CompanyCaseCover item={item} />
+
+                    <div className="px-2 pt-5 pb-1">
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#165DFF] dark:text-[#5B92FF]">
+                        {item.sector}
+                      </div>
+
+                      <h3 className="mt-1.5 font-display text-[28px] sm:text-[31px] leading-[1.1] font-normal text-[#131313] dark:text-[#F4F5F8]">
+                        {item.company}
+                      </h3>
+
+                      <div className="mt-3.5 flex flex-wrap gap-2">
+                        {item.metrics.map((metric) => (
+                          <span
+                            key={metric}
+                            className="inline-flex items-center rounded-full bg-[#EEF4FF] dark:bg-[#165DFF]/20 px-3 py-1 text-xs font-semibold text-[#165DFF] dark:text-[#8BB3FF]"
+                          >
+                            {metric}
+                          </span>
+                        ))}
+                      </div>
+
+                      <p className="mt-3.5 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
+                        {item.description}
+                      </p>
                     </div>
-                    <h3 className="mt-6 font-display text-2xl leading-[1.16] font-normal text-[#131313] dark:text-[#F4F5F8]">
-                      {problem.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
-                      {problem.description}
-                    </p>
-                  </article>
-                );
-              })}
+                  </div>
+                </article>
+              ))}
             </div>
 
             <div className="mt-12 text-center">

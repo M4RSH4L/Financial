@@ -9,7 +9,11 @@ import {
   buildSoftwareApplicationJsonLd,
 } from "./seo";
 import { BLOG_POSTS } from "../data/blog-posts";
-import { SERVICES_CONTENT, METRICS_CONTENT } from "../data/site-content";
+import {
+  SERVICES_CONTENT,
+  METRICS_CONTENT,
+  PROBLEMS_CONTENT,
+} from "../data/site-content";
 import { getDictionary } from "../data/translations";
 import { OPERATIONAL_PINS, WORLD_COUNTRY_PATHS } from "../data/world-map-paths";
 import { getNextLocale, resolveInitialLocale } from "./i18n";
@@ -91,6 +95,11 @@ test("SEO helpers and content structures reflect Ronan Lavorato positioning", ()
     assert.equal(svc.capabilities.length, 3);
   }
   assert.equal(METRICS_CONTENT.stats.length, 4);
+  assert.equal(PROBLEMS_CONTENT.items.length, 4);
+  assert.deepEqual(
+    PROBLEMS_CONTENT.items.map((i) => i.company),
+    ["Lo Que Mastica Tu Mascota", "Kodland", "Rocket Tech School", "Algonova"]
+  );
   assert.equal(getDictionary("es").services.items.length, 5);
   assert.equal(getDictionary("en").services.items.length, 5);
 

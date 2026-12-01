@@ -117,7 +117,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "optimización de LTV",
       "expansión comercial internacional",
     ],
-    verifiedMetricBadge: "+15 mercados · +USD 400K facturación directa",
+    verifiedMetricBadge: "+15 mercados · +3M USD en facturación generada",
     sections: [
       {
         heading: "La recompra como motor de margen y capacidad de inversión",

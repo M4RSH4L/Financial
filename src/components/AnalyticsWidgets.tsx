@@ -1,14 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   BarChart3,
-  Bot,
   Check,
-  Code2,
+  Filter,
+  Flame,
   Megaphone,
+  Repeat,
   ShoppingBag,
-  Users,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/src/data/site-content";
 import type { TechStackCategory } from "@/src/data/site-content";
@@ -118,11 +119,11 @@ export function HeroFannedCards() {
 
 const TECH_CATEGORY_ICONS: Record<TechStackCategory["id"], typeof BarChart3> = {
   analytics: BarChart3,
-  crm: Users,
-  advertising: Megaphone,
   ecommerce: ShoppingBag,
-  ai: Bot,
-  infrastructure: Code2,
+  advertising: Megaphone,
+  retention: Repeat,
+  funnel: Filter,
+  mindset: Flame,
 };
 
 /**
@@ -191,6 +192,34 @@ export function TechStackGrid({
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {categories.map((group) => {
         const Icon = TECH_CATEGORY_ICONS[group.id];
+
+        if (group.isChallengeCard) {
+          return (
+            <div
+              key={group.id}
+              className="rounded-[22px] bg-[#131313] dark:bg-[#165DFF] p-6 border border-[#131313] dark:border-[#4B87FF]/40 flex flex-col justify-between text-white shadow-[0_18px_40px_rgba(19,19,19,0.14)]"
+            >
+              <div>
+                <h4 className="font-display italic text-[24px] sm:text-[26px] leading-[1.14] font-normal text-white">
+                  &ldquo;{group.category}&rdquo;
+                </h4>
+                <p className="mt-3 text-xs leading-relaxed text-white/85">
+                  {group.role}
+                </p>
+              </div>
+
+              <div className="mt-5 pt-3.5 border-t border-white/15">
+                <Link
+                  href="/#evaluacion"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#93C5FD] dark:hover:text-white/85 transition-colors"
+                >
+                  <span>{group.tools[0]}</span>
+                </Link>
+              </div>
+            </div>
+          );
+        }
+
         return (
           <div
             key={group.id}
