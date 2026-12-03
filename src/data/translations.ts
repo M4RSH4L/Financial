@@ -825,30 +825,93 @@ const EN_DICTIONARY: SiteDictionary = {
       {
         id: "lqmtm",
         company: "Lo Que Mastica Tu Mascota",
-        sector: "Retail · Pet Shop Chain & Ecommerce",
+        sector: "Pet Shop Chain · +17 Stores · Retail",
         visualType: "lqmtm",
+        featured: true,
         image: "/images/cases/lqmtm-logo.png",
-        imageAlt: "Lo Que Mastica Tu Mascota — Pet Shop Retail Chain",
+        backdropPhoto: "/images/cases/lqmtm-warehouse.jpg",
+        imageAlt:
+          "Large pet food distribution warehouse — Lo Que Mastica Tu Mascota",
         metrics: [
-          "ARS 700M → 1,000M in 3 months",
-          "ARS 50M / mo on Mercado Libre",
+          "700M to 1,000M in 3 months",
+          "$0 → $50M Mercado Libre",
         ],
         description:
-          "Scaled chain-wide billing from ARS 700M to ARS 1,000M within 3 months, while launching the Mercado Libre channel from scratch to reach ARS 50M in revenue in a single month.",
+          "From a local business to an integrated sales ecosystem across +17 stores.",
+        kpis: [
+          {
+            value: "700Mill to 1000Mill",
+            label: "in 3 months",
+          },
+          {
+            value: "$0 → $50M",
+            label: "Mercado Libre built from scratch in 40 days",
+            brand: "mercadolibre",
+          },
+          {
+            value: "+17",
+            label: "Retail stores connected to an omnichannel strategy",
+          },
+          {
+            value: "360°",
+            label: "From first purchase to repeat purchase",
+          },
+        ],
+        headline: "From a local business to an integrated sales ecosystem.",
+        paragraphs: [
+          "Commercial expansion from La Plata into Greater Buenos Aires (AMBA) and new markets—connecting physical stores, Meta Ads, Odoo, and Mercado Libre under one unified growth strategy.",
+          "Developed an acquisition and retention system integrating consumption data, buying behavior, and replenishment cycles to turn isolated purchases into recurring customers.",
+        ],
+        pillarsLine: "Acquisition · Conversion · Retention · Repurchase",
+        stackTags: [
+          "Mercado Libre",
+          "Meta Ads",
+          "Odoo",
+          "BI & Analytics",
+        ],
       },
       {
         id: "kodland",
         company: "Kodland",
-        sector: "International EdTech",
+        sector: "International EdTech · LATAM & Spain",
         visualType: "kodland",
+        bentoPrimary: true,
+        reachBadge: "Scope: +10 international markets",
+        expertiseLabel: "Technologies & Expertise",
         image: "/images/cases/kodland.png",
-        imageAlt: "Kodland — International Online Coding & Design School",
+        imageAlt: "Kodland — International EdTech across LATAM & Spain",
         metrics: [
-          "4 teams developed",
-          "Onboarding + 0-to-1 team ops",
+          "+$45K USD by month 2",
+          "+30 people led",
         ],
         description:
-          "Developed and scaled 4 commercial teams, restructured the end-to-end sales onboarding process, and built and operated a new commercial team from the ground up.",
+          "Commercial leadership and international expansion across 10+ markets.",
+        kpis: [
+          {
+            value: "+$45K USD",
+            label: "Monthly revenue reached in the second month",
+          },
+          {
+            value: "+30",
+            label: "Team members led",
+          },
+          {
+            value: "+1,000",
+            label: "Commercial coaching sessions",
+          },
+        ],
+        headline: "Commercial leadership and international expansion.",
+        paragraphs: [
+          "Sales team development, training of team leads and sales reps, onboarding optimization, and conversion strategies. Commercial operation across 10+ countries integrating CRM, objection handling, and payment gateways.",
+        ],
+        stackTags: [
+          "Kommo CRM",
+          "Sales Coaching",
+          "Objection Handling",
+          "Payment Gateways",
+          "KPI Management",
+          "Sales Training",
+        ],
       },
       {
         id: "rocket-tech-school",

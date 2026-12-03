@@ -5,6 +5,7 @@ import { useState } from "react";
 import {
   ArrowLeft,
   Check,
+  ChevronDown,
   Globe2,
 } from "lucide-react";
 import {
@@ -30,7 +31,307 @@ import {
 } from "@/src/data/site-content";
 import { getDictionary } from "@/src/data/translations";
 
-function CompanyCaseCover({ item }: { item: ProblemItem }) {
+function CaseStackTagLogo({ tag }: { tag: string }) {
+  const key = tag.toLowerCase();
+  if (key.includes("mercado libre")) {
+    return (
+      <img
+        src="/images/cases/mercadolibre-logo.svg"
+        alt=""
+        aria-hidden="true"
+        className="w-4 h-4 object-contain shrink-0"
+      />
+    );
+  }
+  if (key.includes("meta")) {
+    return (
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="#0866FF"
+        aria-hidden="true"
+        className="shrink-0"
+      >
+        <path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" />
+      </svg>
+    );
+  }
+  if (key.includes("odoo")) {
+    return (
+      <span className="inline-flex items-center justify-center rounded bg-white px-1 py-0.5 shrink-0">
+        <svg
+          width="22"
+          height="10"
+          viewBox="0 7.5 24 9"
+          fill="#714B67"
+          aria-hidden="true"
+        >
+          <path d="M21.1002 15.7957c-1.6015 0-2.8997-1.2983-2.8997-2.8998s1.2983-2.8997 2.8997-2.8997c1.6015 0 2.8998 1.2982 2.8998 2.8997 0 1.5999-1.2979 2.8998-2.8998 2.8998zm0-1.2c.9388.0006 1.7003-.7601 1.7008-1.6989.0004-.9388-.7602-1.7003-1.699-1.7007h-.0018c-.9388.0004-1.6994.7619-1.699 1.7007.0005.9381.761 1.6985 1.699 1.699zm-6.0655 1.2c-1.6014 0-2.8997-1.2983-2.8997-2.8998s1.2983-2.8997 2.8997-2.8997c1.6015 0 2.8998 1.2982 2.8998 2.8997 0 1.5999-1.2999 2.8998-2.8998 2.8998zm0-1.2c.9389.0006 1.7003-.7601 1.7008-1.6989.0005-.9388-.7602-1.7003-1.699-1.7007h-.0018c-.9388.0004-1.6994.7619-1.699 1.7007.0005.9381.761 1.6985 1.699 1.699zM11.865 12.858c0 1.6199-1.2979 2.9378-2.8977 2.9378s-2.8998-1.314-2.8998-2.9358 1.1799-2.8597 2.8998-2.8597c.6359 0 1.2239.134 1.6998.484v-1.68a.6.6 0 0 1 1.2 0v4.0537h-.002zm-2.8977 1.7399c.9388.0005 1.7002-.7602 1.7007-1.699.0005-.9388-.7602-1.7003-1.699-1.7007h-.0017c-.9389.0004-1.6995.7619-1.699 1.7007.0004.9381.7608 1.6985 1.699 1.699zm-6.0675 1.1979C1.2983 15.7957 0 14.4974 0 12.8959s1.2983-2.8997 2.8998-2.8997 2.8997 1.2982 2.8997 2.8997c0 1.5999-1.2999 2.8998-2.8997 2.8998zm0-1.2c.9388.0006 1.7002-.7601 1.7007-1.699.0005-.9387-.7602-1.7002-1.699-1.7006h-.0017c-.9388.0004-1.6995.7619-1.699 1.7007.0004.9381.7608 1.6985 1.699 1.699z" />
+        </svg>
+      </span>
+    );
+  }
+  if (key.includes("kommo")) {
+    return (
+      <span
+        aria-hidden="true"
+        className="inline-flex items-center justify-center w-4 h-4 rounded bg-[#3366FF] text-white text-[9px] font-bold leading-none shrink-0"
+      >
+        K
+      </span>
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className="w-1.5 h-1.5 rounded-full bg-[#4B87FF] shrink-0"
+    />
+  );
+}
+
+function FeaturedWarehouseCaseCard({
+  item,
+  locale,
+}: {
+  item: ProblemItem;
+  locale: "es" | "en";
+}) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <article className="group relative overflow-hidden rounded-[26px] bg-[#0B0E14] border border-white/12 shadow-[0_22px_50px_rgba(6,14,32,0.32)] isolate transform-gpu">
+      {item.backdropPhoto && (
+        <img
+          src={item.backdropPhoto}
+          alt={item.imageAlt}
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-38 brightness-75 contrast-110 transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+        />
+      )}
+      {/* Deep minimal matte overlay eliminating white skylight glare behind text */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#090C12]/82 via-[#090C12]/72 to-[#090C12]/90"
+      />
+
+      <div className="relative z-10 p-6 sm:p-7 md:p-8 text-white">
+        {/* Compact Header: Logo + Title + Minimal Brand Pills */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-xl bg-white p-1.5 shadow-sm shrink-0 flex items-center justify-center">
+              <img
+                src={item.image}
+                alt={item.company}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div>
+              <div className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8BB3FF]">
+                {item.sector}
+              </div>
+              <h3 className="mt-0.5 font-display text-2xl sm:text-[32px] leading-tight font-normal text-white">
+                {item.company}
+              </h3>
+            </div>
+          </div>
+
+          {item.stackTags && (
+            <div className="flex flex-wrap items-center gap-2">
+              {item.stackTags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#121722]/90 border border-white/12 px-3 py-1 text-xs font-medium text-white/95"
+                >
+                  <CaseStackTagLogo tag={tag} />
+                  <span>{tag}</span>
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Minimal 4-KPI Strip (high contrast, zero milky white boxes) */}
+        {item.kpis && (
+          <div className="mt-6 pt-5 border-t border-white/12 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-white/12">
+            {item.kpis.map((kpi, idx) => (
+              <div
+                key={kpi.value}
+                className={idx > 0 ? "lg:pl-6" : "lg:pr-4"}
+              >
+                <div className="font-display text-2xl sm:text-[27px] leading-[1.08] font-normal text-white tabular-nums">
+                  {kpi.value}
+                </div>
+                <p className="mt-1.5 flex items-start gap-1.5 text-xs leading-snug text-white/78">
+                  {kpi.brand === "mercadolibre" && (
+                    <img
+                      src="/images/cases/mercadolibre-logo.svg"
+                      alt="Mercado Libre"
+                      className="w-4 h-4 mt-0.5 object-contain shrink-0"
+                    />
+                  )}
+                  <span>{kpi.label}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Collapsible Narrative Section */}
+        {expanded && (
+          <div className="mt-5 pt-5 border-t border-white/12 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div className="lg:col-span-4">
+              {item.headline && (
+                <h4 className="font-display text-2xl leading-tight font-normal text-white">
+                  {item.headline}
+                </h4>
+              )}
+              {item.pillarsLine && (
+                <div className="mt-3 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#8BB3FF]">
+                  {item.pillarsLine}
+                </div>
+              )}
+            </div>
+            <div className="lg:col-span-8 space-y-2.5 text-sm leading-relaxed text-white/85">
+              {item.paragraphs?.map((paragraph, pIdx) => (
+                <p key={pIdx}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Minimal Footer Toggle Bar */}
+        <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-medium text-white/65">
+            {item.pillarsLine}
+          </span>
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white text-[#0B0E14] hover:bg-white/90 px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <span>
+              {expanded
+                ? locale === "es"
+                  ? "Ocultar detalle"
+                  : "Hide details"
+                : locale === "es"
+                  ? "Ver desarrollo del caso"
+                  : "View case details"}
+            </span>
+            <ChevronDown
+              size={14}
+              aria-hidden="true"
+              className={`transition-transform duration-200 ${
+                expanded ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function KodlandBentoCard({ item }: { item: ProblemItem }) {
+  return (
+    <article className="group h-full flex flex-col justify-between rounded-[26px] bg-white dark:bg-[#141720] dark:border dark:border-white/10 p-5 sm:p-7 shadow-[0_18px_40px_rgba(10,37,80,0.1)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.4)] transition-transform duration-300 hover:-translate-y-1">
+      <div>
+        {/* Brand Visual Banner with Scope Badge */}
+        <div className="relative h-40 sm:h-44 w-full overflow-hidden rounded-[18px] bg-[#E8FF7A]">
+          <img
+            src={item.image}
+            alt={item.imageAlt}
+            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          {item.reachBadge && (
+            <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#131313]/90 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold text-white shadow-sm">
+              <Globe2 size={12} aria-hidden="true" className="text-[#D9FF5B]" />
+              <span>{item.reachBadge}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Title & Positioning */}
+        <div className="mt-5">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#165DFF] dark:text-[#5B92FF]">
+            {item.sector}
+          </div>
+          <h3 className="mt-1 font-display text-3xl sm:text-[34px] leading-[1.08] font-normal text-[#131313] dark:text-[#F4F5F8]">
+            {item.company}
+          </h3>
+        </div>
+
+        {/* 3-Column KPI Strip */}
+        {item.kpis && (
+          <div className="mt-5 pt-5 border-t border-black/8 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 sm:divide-x sm:divide-black/8 dark:sm:divide-white/10">
+            {item.kpis.map((kpi, idx) => (
+              <div
+                key={kpi.value}
+                className={idx > 0 ? "sm:pl-5" : "sm:pr-4"}
+              >
+                <div className="font-display text-[26px] sm:text-[28px] leading-none font-normal text-[#131313] dark:text-[#F4F5F8] tabular-nums">
+                  {kpi.value}
+                </div>
+                <p className="mt-1.5 text-xs leading-snug text-[#52525B] dark:text-[#A1A7B8]">
+                  {kpi.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Executive Narrative */}
+        <div className="mt-5 pt-5 border-t border-black/8 dark:border-white/10">
+          {item.headline && (
+            <h4 className="text-sm sm:text-[15px] font-semibold text-[#131313] dark:text-[#F4F5F8]">
+              {item.headline}
+            </h4>
+          )}
+          {item.paragraphs?.map((paragraph, pIdx) => (
+            <p
+              key={pIdx}
+              className="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-[#52525B] dark:text-[#A1A7B8]"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      {/* Technologies & Expertise Footer */}
+      {item.stackTags && (
+        <div className="mt-6 pt-4 border-t border-black/6 dark:border-white/10">
+          {item.expertiseLabel && (
+            <div className="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#71717A] dark:text-[#8A91A5] mb-2.5">
+              {item.expertiseLabel}
+            </div>
+          )}
+          <div className="flex flex-wrap gap-1.5">
+            {item.stackTags.map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F7] dark:bg-[#1A1F2C] border border-black/6 dark:border-white/10 px-3 py-1 text-[11.5px] font-medium text-[#131313] dark:text-[#E4E7EE]"
+              >
+                <CaseStackTagLogo tag={tag} />
+                <span>{tag}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </article>
+  );
+}
+
+function CompanyCaseCover({
+  item,
+  compact = false,
+}: {
+  item: ProblemItem;
+  compact?: boolean;
+}) {
+  const heightClass = compact ? "h-36 sm:h-40" : "h-44 sm:h-48";
   if (item.visualType === "lqmtm") {
     return (
       <div className="relative h-44 sm:h-48 w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#2B2626] via-[#352F2F] to-[#1D1919] flex items-center justify-center gap-4 px-5">
@@ -59,7 +360,7 @@ function CompanyCaseCover({ item }: { item: ProblemItem }) {
 
   if (item.visualType === "rts") {
     return (
-      <div className="relative h-44 sm:h-48 w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#151521] via-[#1E1A34] to-[#2E1E5C] flex items-center justify-between px-6">
+      <div className={`relative ${heightClass} w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#151521] via-[#1E1A34] to-[#2E1E5C] flex items-center justify-between px-6`}>
         <div
           aria-hidden="true"
           className="absolute right-6 top-1/2 -translate-y-1/2 w-40 h-40 rounded-full bg-[#7C3AED]/30 blur-2xl"
@@ -67,14 +368,14 @@ function CompanyCaseCover({ item }: { item: ProblemItem }) {
         <img
           src={item.image}
           alt={item.imageAlt}
-          className="relative z-10 h-9 sm:h-10 w-auto max-w-[54%] object-contain"
+          className="relative z-10 h-8 sm:h-9 w-auto max-w-[54%] object-contain"
         />
         {item.secondaryImage && (
           <img
             src={item.secondaryImage}
             alt=""
             aria-hidden="true"
-            className="relative z-10 h-40 sm:h-44 w-auto object-contain translate-y-2"
+            className="relative z-10 h-34 sm:h-38 w-auto object-contain translate-y-2"
           />
         )}
       </div>
@@ -83,7 +384,7 @@ function CompanyCaseCover({ item }: { item: ProblemItem }) {
 
   if (item.visualType === "algonova") {
     return (
-      <div className="relative h-44 sm:h-48 w-full overflow-hidden rounded-[18px] bg-[#EDE9FE]">
+      <div className={`relative ${heightClass} w-full overflow-hidden rounded-[18px] bg-[#EDE9FE]`}>
         <img
           src={item.image}
           alt={item.imageAlt}
@@ -291,42 +592,68 @@ export function HomePageView() {
               </p>
             </div>
 
-            <div className="mt-12 mx-auto max-w-[1120px] grid grid-cols-1 md:grid-cols-2 gap-6">
-              {problems.items.map((item) => (
-                <article
-                  key={item.id}
-                  className="group flex flex-col justify-between rounded-[26px] bg-white dark:bg-[#141720] dark:border dark:border-white/10 p-4 sm:p-5 shadow-[0_18px_40px_rgba(10,37,80,0.1)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.4)] transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <div>
-                    <CompanyCaseCover item={item} />
+            <div className="mt-12 mx-auto max-w-[1160px] space-y-6">
+              {/* Featured Flagship Case Card (Lo Que Mastica Tu Mascota) */}
+              {problems.items
+                .filter((item) => item.featured)
+                .map((item) => (
+                  <FeaturedWarehouseCaseCard
+                    key={item.id}
+                    item={item}
+                    locale={locale}
+                  />
+                ))}
 
-                    <div className="px-2 pt-5 pb-1">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#165DFF] dark:text-[#5B92FF]">
-                        {item.sector}
-                      </div>
-
-                      <h3 className="mt-1.5 font-display text-[28px] sm:text-[31px] leading-[1.1] font-normal text-[#131313] dark:text-[#F4F5F8]">
-                        {item.company}
-                      </h3>
-
-                      <div className="mt-3.5 flex flex-wrap gap-2">
-                        {item.metrics.map((metric) => (
-                          <span
-                            key={metric}
-                            className="inline-flex items-center rounded-full bg-[#EEF4FF] dark:bg-[#165DFF]/20 px-3 py-1 text-xs font-semibold text-[#165DFF] dark:text-[#8BB3FF]"
-                          >
-                            {metric}
-                          </span>
-                        ))}
-                      </div>
-
-                      <p className="mt-3.5 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
-                        {item.description}
-                      </p>
+              {/* Creative Asymmetric Bento Grid: 7-col Kodland + 5-col Stacked RTS & Algonova */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                {problems.items
+                  .filter((item) => item.bentoPrimary)
+                  .map((item) => (
+                    <div key={item.id} className="lg:col-span-7">
+                      <KodlandBentoCard item={item} />
                     </div>
-                  </div>
-                </article>
-              ))}
+                  ))}
+
+                <div className="lg:col-span-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
+                  {problems.items
+                    .filter((item) => !item.featured && !item.bentoPrimary)
+                    .map((item) => (
+                      <article
+                        key={item.id}
+                        className="group flex flex-col justify-between rounded-[26px] bg-white dark:bg-[#141720] dark:border dark:border-white/10 p-4 sm:p-5 shadow-[0_18px_40px_rgba(10,37,80,0.1)] dark:shadow-[0_18px_40px_rgba(0,0,0,0.4)] transition-transform duration-300 hover:-translate-y-1"
+                      >
+                        <div>
+                          <CompanyCaseCover item={item} compact />
+
+                          <div className="px-2 pt-4 pb-1">
+                            <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#165DFF] dark:text-[#5B92FF]">
+                              {item.sector}
+                            </div>
+
+                            <h3 className="mt-1 font-display text-[25px] sm:text-[27px] leading-[1.1] font-normal text-[#131313] dark:text-[#F4F5F8]">
+                              {item.company}
+                            </h3>
+
+                            <div className="mt-3 flex flex-wrap gap-2">
+                              {item.metrics.map((metric) => (
+                                <span
+                                  key={metric}
+                                  className="inline-flex items-center rounded-full bg-[#EEF4FF] dark:bg-[#165DFF]/20 px-3 py-1 text-xs font-semibold text-[#165DFF] dark:text-[#8BB3FF]"
+                                >
+                                  {metric}
+                                </span>
+                              ))}
+                            </div>
+
+                            <p className="mt-3 text-xs sm:text-[13.5px] leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                </div>
+              </div>
             </div>
 
             <div className="mt-12 text-center">

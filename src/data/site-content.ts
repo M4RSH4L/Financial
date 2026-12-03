@@ -12,16 +12,32 @@ export interface StatMetric {
   context: string;
 }
 
+export interface CaseKpiStat {
+  value: string;
+  label: string;
+  brand?: "mercadolibre";
+}
+
 export interface ProblemItem {
   id: string;
   company: string;
   sector: string;
   visualType: "lqmtm" | "kodland" | "rts" | "algonova";
+  featured?: boolean;
+  bentoPrimary?: boolean;
+  reachBadge?: string;
+  expertiseLabel?: string;
   image: string;
+  backdropPhoto?: string;
   secondaryImage?: string;
   imageAlt: string;
   metrics: string[];
   description: string;
+  kpis?: CaseKpiStat[];
+  headline?: string;
+  paragraphs?: string[];
+  pillarsLine?: string;
+  stackTags?: string[];
 }
 
 export interface ServiceAreaItem {
@@ -238,30 +254,93 @@ export const PROBLEMS_CONTENT = {
     {
       id: "lqmtm",
       company: "Lo Que Mastica Tu Mascota",
-      sector: "Retail · Cadena de Pet Shops & Ecommerce",
+      sector: "Cadena de Pet Shops · +17 sucursales · Retail",
       visualType: "lqmtm",
+      featured: true,
       image: "/images/cases/lqmtm-logo.png",
-      imageAlt: "Lo Que Mastica Tu Mascota — Cadena de Pet Shops",
+      backdropPhoto: "/images/cases/lqmtm-warehouse.jpg",
+      imageAlt:
+        "Centro logístico con pallets de alimento balanceado — Lo Que Mastica Tu Mascota",
       metrics: [
-        "ARS 700M → 1.000M en 3 meses",
-        "ARS 50M / mes en Mercado Libre",
+        "700Mill a 1000Mill en 3 meses",
+        "$0 → $50M Mercado Libre",
       ],
       description:
-        "Escalamiento de la facturación de la cadena de ARS 700 millones a ARS 1.000 millones en 3 meses, junto con la apertura desde cero del canal Mercado Libre alcanzando ARS 50 millones de facturación en un solo mes.",
+        "De un negocio local a un ecosistema de ventas con +17 sucursales conectadas.",
+      kpis: [
+        {
+          value: "700Mill a 1000Mill",
+          label: "en 3 meses",
+        },
+        {
+          value: "$0 → $50M",
+          label: "Mercado Libre desarrollado desde cero en 40 días",
+          brand: "mercadolibre",
+        },
+        {
+          value: "+17",
+          label: "Sucursales conectadas a una estrategia comercial omnicanal",
+        },
+        {
+          value: "360°",
+          label: "De la primera compra a la recompra",
+        },
+      ],
+      headline: "De un negocio local a un ecosistema de ventas.",
+      paragraphs: [
+        "Expansión comercial desde La Plata hacia AMBA y nuevos mercados. Conectamos tiendas físicas, Meta Ads, Odoo y Mercado Libre bajo una misma estrategia de crecimiento.",
+        "Desarrollé un sistema de adquisición y retención que integra datos de consumo, comportamiento de compra y ciclos de reposición para convertir ventas aisladas en clientes recurrentes.",
+      ],
+      pillarsLine: "Adquisición · Conversión · Retención · Recompra",
+      stackTags: [
+        "Mercado Libre",
+        "Meta Ads",
+        "Odoo",
+        "BI & Analytics",
+      ],
     },
     {
       id: "kodland",
       company: "Kodland",
-      sector: "EdTech Internacional",
+      sector: "EdTech Internacional · LATAM & España",
       visualType: "kodland",
+      bentoPrimary: true,
+      reachBadge: "Alcance: +10 mercados internacionales",
+      expertiseLabel: "Tecnologías & Expertise",
       image: "/images/cases/kodland.png",
-      imageAlt: "Kodland — Plataforma internacional de educación tecnológica",
+      imageAlt: "Kodland — EdTech Internacional en LATAM y España",
       metrics: [
-        "4 equipos desarrollados",
-        "Onboarding + equipo desde cero",
+        "+$45K USD mes 2",
+        "+30 personas lideradas",
       ],
       description:
-        "Desarrollo y consolidación de 4 equipos comerciales, reestructuración integral del proceso de onboarding y puesta en marcha operativa de un equipo completo creado desde cero.",
+        "Liderazgo comercial y expansión internacional en más de 10 mercados.",
+      kpis: [
+        {
+          value: "+$45K USD",
+          label: "Revenue mensual alcanzado en el segundo mes",
+        },
+        {
+          value: "+30",
+          label: "Personas lideradas",
+        },
+        {
+          value: "+1.000",
+          label: "Sesiones de coaching comercial",
+        },
+      ],
+      headline: "Liderazgo comercial y expansión internacional.",
+      paragraphs: [
+        "Desarrollo de equipos de ventas, formación de líderes y vendedores, optimización de onboarding y estrategias de conversión. Operación comercial en más de 10 países, integrando CRM, gestión de objeciones y pasarelas de pago.",
+      ],
+      stackTags: [
+        "Kommo CRM",
+        "Sales Coaching",
+        "Objection Handling",
+        "Payment Gateways",
+        "KPI Management",
+        "Sales Training",
+      ],
     },
     {
       id: "rocket-tech-school",
