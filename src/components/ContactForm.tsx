@@ -22,6 +22,7 @@ export function ContactForm({ initialPlan }: ContactFormProps) {
   const [website, setWebsite] = useState("");
   const [industry, setIndustry] = useState("");
   const [monthlyRevenue, setMonthlyRevenue] = useState("");
+  const [primaryChallenge, setPrimaryChallenge] = useState("");
   const [channels, setChannels] = useState<string[]>(
     initialPlan === "ecommerce" ? ["ecommerce", "mercadolibre"] : []
   );
@@ -51,6 +52,7 @@ export function ContactForm({ initialPlan }: ContactFormProps) {
       website,
       industry,
       monthlyRevenue,
+      primaryChallenge,
       channels,
       message,
     });
@@ -64,6 +66,7 @@ export function ContactForm({ initialPlan }: ContactFormProps) {
         company: Boolean(result.errors.company),
         industry: Boolean(result.errors.industry),
         monthlyRevenue: Boolean(result.errors.monthlyRevenue),
+        primaryChallenge: Boolean(result.errors.primaryChallenge),
         channels: Boolean(result.errors.channels),
         message: Boolean(result.errors.message),
       });
@@ -110,6 +113,7 @@ export function ContactForm({ initialPlan }: ContactFormProps) {
               setWebsite("");
               setIndustry("");
               setMonthlyRevenue("");
+              setPrimaryChallenge("");
               setChannels([]);
               setMessage("");
             }}
@@ -296,37 +300,71 @@ export function ContactForm({ initialPlan }: ContactFormProps) {
         </div>
       </div>
 
-      {/* Row 4: Facturación mensual aproximada */}
-      <div>
-        <label
-          htmlFor="contact-revenue"
-          className="block text-xs font-semibold text-[#131313] dark:text-[#F4F5F8] mb-1.5"
-        >
-          {form.monthlyRevenue}
-        </label>
-        <select
-          id="contact-revenue"
-          value={monthlyRevenue}
-          onChange={(e) => {
-            setMonthlyRevenue(e.target.value);
-            if (errorKeys.monthlyRevenue) {
-              setErrorKeys((p) => ({ ...p, monthlyRevenue: false }));
-            }
-          }}
-          className={inputClass}
-        >
-          <option value="">{form.monthlyRevenuePlaceholder}</option>
-          {form.revenueOptions.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-        {errorKeys.monthlyRevenue && (
-          <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
-            {form.errors.revenueRequired}
-          </p>
-        )}
+      {/* Row 4: Facturación mensual aproximada + Principal desafío del negocio */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label
+            htmlFor="contact-revenue"
+            className="block text-xs font-semibold text-[#131313] dark:text-[#F4F5F8] mb-1.5"
+          >
+            {form.monthlyRevenue}
+          </label>
+          <select
+            id="contact-revenue"
+            value={monthlyRevenue}
+            onChange={(e) => {
+              setMonthlyRevenue(e.target.value);
+              if (errorKeys.monthlyRevenue) {
+                setErrorKeys((p) => ({ ...p, monthlyRevenue: false }));
+              }
+            }}
+            className={inputClass}
+          >
+            <option value="">{form.monthlyRevenuePlaceholder}</option>
+            {form.revenueOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          {errorKeys.monthlyRevenue && (
+            <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
+              {form.errors.revenueRequired}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="contact-primary-challenge"
+            className="block text-xs font-semibold text-[#131313] dark:text-[#F4F5F8] mb-1.5"
+          >
+            {form.primaryChallenge}
+          </label>
+          <select
+            id="contact-primary-challenge"
+            value={primaryChallenge}
+            onChange={(e) => {
+              setPrimaryChallenge(e.target.value);
+              if (errorKeys.primaryChallenge) {
+                setErrorKeys((p) => ({ ...p, primaryChallenge: false }));
+              }
+            }}
+            className={inputClass}
+          >
+            <option value="">{form.primaryChallengePlaceholder}</option>
+            {form.primaryChallengeOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          {errorKeys.primaryChallenge && (
+            <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
+              {form.errors.primaryChallengeRequired}
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Row 5: Canales de venta actuales */}

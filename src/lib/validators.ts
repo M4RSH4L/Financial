@@ -6,6 +6,7 @@ export interface ContactFormInput {
   website?: string;
   industry?: string;
   monthlyRevenue?: string;
+  primaryChallenge?: string;
   channels?: string[];
   plan?: string;
   message: string;
@@ -55,6 +56,10 @@ export function validateContactForm(input: ContactFormInput): ValidationResult {
 
   if (input.monthlyRevenue !== undefined && !input.monthlyRevenue.trim()) {
     errors.monthlyRevenue = "Please select an approximate monthly revenue range.";
+  }
+
+  if (input.primaryChallenge !== undefined && !input.primaryChallenge.trim()) {
+    errors.primaryChallenge = "Please select your primary business challenge.";
   }
 
   if (input.channels !== undefined && input.channels.length === 0) {

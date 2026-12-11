@@ -39,6 +39,28 @@ export function Footer() {
   return (
     <footer className="bg-white dark:bg-[#0B0D12] pt-16 md:pt-20 border-t border-black/6 dark:border-white/10 overflow-hidden transition-colors duration-200">
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">
+        {/* Closing Brand Manifesto Strip */}
+        <div className="pb-12 mb-12 border-b border-black/6 dark:border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-[32px] sm:text-[42px] leading-[1.07] tracking-[-0.025em] font-normal text-[#131313] dark:text-[#F4F5F8] [text-wrap:balance]">
+              {footer.manifesto.headlinePrefix}{" "}
+              <em className="italic">{footer.manifesto.headlineItalic}</em>
+            </h2>
+            <p className="mt-3.5 text-sm sm:text-[15px] leading-relaxed text-[#52525B] dark:text-[#A1A7B8] max-w-xl">
+              {footer.manifesto.body}
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 lg:border-l border-black/10 dark:border-white/12 lg:pl-8 py-1">
+            <div className="text-sm font-semibold text-[#131313] dark:text-[#F4F5F8]">
+              {footer.manifesto.signature}
+            </div>
+            <p className="mt-1.5 font-display italic text-xl sm:text-2xl leading-snug text-[#165DFF] dark:text-[#5B92FF]">
+              {footer.manifesto.tagline}
+            </p>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
           {/* Left brand + dispatch column */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-10">

@@ -10,9 +10,12 @@ import {
 } from "./seo";
 import { BLOG_POSTS } from "../data/blog-posts";
 import {
+  CASES_CONTENT,
+  FINAL_CTA_CONTENT,
   SERVICES_CONTENT,
   METRICS_CONTENT,
   PROBLEMS_CONTENT,
+  METHODOLOGY_CONTENT,
 } from "../data/site-content";
 import { getDictionary } from "../data/translations";
 import { OPERATIONAL_PINS, WORLD_COUNTRY_PATHS } from "../data/world-map-paths";
@@ -41,6 +44,7 @@ test("validateContactForm validates B2B qualification fields cleanly", () => {
     company: "",
     industry: "",
     monthlyRevenue: "",
+    primaryChallenge: "",
     channels: [],
     message: "hi",
   });
@@ -51,6 +55,7 @@ test("validateContactForm validates B2B qualification fields cleanly", () => {
   assert.ok(invalid.errors.company);
   assert.ok(invalid.errors.industry);
   assert.ok(invalid.errors.monthlyRevenue);
+  assert.ok(invalid.errors.primaryChallenge);
   assert.ok(invalid.errors.channels);
   assert.ok(invalid.errors.message);
 
@@ -62,6 +67,7 @@ test("validateContactForm validates B2B qualification fields cleanly", () => {
     website: "https://gruposur.com",
     industry: "ecommerce-d2c",
     monthlyRevenue: "25k-80k",
+    primaryChallenge: "owner-dependency",
     channels: ["ecommerce", "mercadolibre"],
     message: "Buscamos ordenar canales y mejorar conversión y recompra.",
   });
@@ -95,6 +101,20 @@ test("SEO helpers and content structures reflect Ronan Lavorato positioning", ()
     assert.equal(svc.capabilities.length, 3);
   }
   assert.equal(METRICS_CONTENT.stats.length, 4);
+  assert.equal(METHODOLOGY_CONTENT.steps.length, 6);
+  assert.equal(METHODOLOGY_CONTENT.process.phases.length, 4);
+  assert.ok(METHODOLOGY_CONTENT.realities.humanLimitation.highlight.length > 10);
+  assert.ok(METHODOLOGY_CONTENT.realities.familyBusiness.highlight.length > 10);
+  assert.equal(CASES_CONTENT.items.length, 5);
+  assert.equal(FINAL_CTA_CONTENT.qualificationBullets.length, 5);
+  assert.equal(getDictionary("es").methodology.steps.length, 6);
+  assert.equal(getDictionary("en").methodology.steps.length, 6);
+  assert.equal(getDictionary("es").methodology.process.phases.length, 4);
+  assert.equal(getDictionary("en").methodology.process.phases.length, 4);
+  assert.equal(getDictionary("es").cases.items.length, 5);
+  assert.equal(getDictionary("en").cases.items.length, 5);
+  assert.ok(getDictionary("es").footer.manifesto.signature.includes("Growth Sepia"));
+  assert.ok(getDictionary("en").footer.manifesto.signature.includes("Growth Sepia"));
   assert.equal(PROBLEMS_CONTENT.items.length, 4);
   assert.deepEqual(
     PROBLEMS_CONTENT.items.map((i) => i.company),

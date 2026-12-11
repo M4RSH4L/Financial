@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   ChevronDown,
   Globe2,
+  Heart,
+  Rocket,
+  Settings,
+  ShoppingCart,
+  Users,
 } from "lucide-react";
 import {
   GlobalMarketsMapCard,
@@ -26,10 +32,522 @@ import { SectionKicker } from "@/src/components/SectionKicker";
 import { TestimonialsMarquee } from "@/src/components/TestimonialsMarquee";
 import {
   SITE_CONFIG,
-  type CaseExperienceItem,
+  type CaseExperienceArea,
+  type DiagnosticPhaseItem,
+  type EditorialRealityBlock,
+  type MethodologyStepItem,
   type ProblemItem,
 } from "@/src/data/site-content";
 import { getDictionary } from "@/src/data/translations";
+
+const ORBIT_NODES = [
+  { x: 81.3, y: 102.0 }, // 0: Top-Left (-140°)
+  { x: 338.7, y: 102.0 }, // 1: Top-Right (-40°)
+  { x: 42.0, y: 210.0 }, // 2: Mid-Left (180°)
+  { x: 378.0, y: 210.0 }, // 3: Mid-Right (0°)
+  { x: 81.3, y: 318.0 }, // 4: Bottom-Left (140°)
+  { x: 338.7, y: 318.0 }, // 5: Bottom-Right (40°)
+] as const;
+
+const CLOCKWISE_SEQUENCE = [0, 1, 3, 5, 4, 2] as const;
+
+function SolutionStepIcon({
+  icon,
+  active,
+  size = 25,
+}: {
+  icon: MethodologyStepItem["icon"];
+  active: boolean;
+  size?: number;
+}) {
+  const colorClass = active
+    ? "text-[#165DFF] dark:text-[#5B92FF] scale-105"
+    : "text-[#1D1D1F] dark:text-[#E4E7EE] group-hover:text-[#165DFF] dark:group-hover:text-[#5B92FF] group-hover:scale-105";
+  const baseClass = `transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] shrink-0 ${colorClass}`;
+
+  if (icon === "chart") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={baseClass}
+      >
+        <path d="M4 11l6-4 4 2 6-5" />
+        <path d="M16 4h4v4" />
+        <rect x="4" y="15" width="3.2" height="5" rx="0.6" />
+        <rect x="10.4" y="13" width="3.2" height="7" rx="0.6" />
+        <rect x="16.8" y="10" width="3.2" height="10" rx="0.6" />
+      </svg>
+    );
+  }
+  if (icon === "users") {
+    return <Users size={size} strokeWidth={1.65} aria-hidden="true" className={baseClass} />;
+  }
+  if (icon === "cart") {
+    return (
+      <ShoppingCart
+        size={size}
+        strokeWidth={1.65}
+        aria-hidden="true"
+        className={baseClass}
+      />
+    );
+  }
+  if (icon === "heart") {
+    return <Heart size={size} strokeWidth={1.65} aria-hidden="true" className={baseClass} />;
+  }
+  if (icon === "team") {
+    return (
+      <Settings
+        size={size}
+        strokeWidth={1.65}
+        aria-hidden="true"
+        className={baseClass}
+      />
+    );
+  }
+  return <Rocket size={size} strokeWidth={1.65} aria-hidden="true" className={baseClass} />;
+}
+
+function MobileOrbitPill({
+  step,
+  active,
+  onSelect,
+}: {
+  step: MethodologyStepItem;
+  active: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={active}
+      className={`group inline-flex items-center gap-2.5 rounded-full bg-white dark:bg-[#141720] px-3.5 py-2.5 text-left border transition-all duration-300 cursor-pointer ${
+        active
+          ? "border-[#165DFF]/45 dark:border-[#5B92FF]/55 shadow-[0_12px_28px_rgba(22,93,255,0.16)] -translate-y-0.5"
+          : "border-black/[0.05] dark:border-white/10 shadow-[0_8px_24px_rgba(19,19,19,0.06)] dark:shadow-[0_10px_24px_rgba(0,0,0,0.4)]"
+      }`}
+    >
+      <SolutionStepIcon icon={step.icon} active={active} size={19} />
+      <span className="text-[11.5px] sm:text-xs font-medium leading-[1.2] text-[#131313] dark:text-[#F4F5F8]">
+        {step.mobileLine1}
+        <br />
+        {step.mobileLine2}
+      </span>
+    </button>
+  );
+}
+
+function SolutionsOrbitBlock({
+  methodology,
+}: {
+  methodology: ReturnType<typeof getDictionary>["methodology"];
+}) {
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [cyclePos, setCyclePos] = useState<number>(0);
+
+  const [selectedMobileIdx, setSelectedMobileIdx] = useState<number | null>(
+    null
+  );
+
+  useEffect(() => {
+    if (hoveredIdx !== null || selectedMobileIdx !== null) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setCyclePos((prev) => (prev + 1) % CLOCKWISE_SEQUENCE.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [hoveredIdx, selectedMobileIdx]);
+
+  const activeIdx =
+    hoveredIdx !== null
+      ? hoveredIdx
+      : selectedMobileIdx !== null
+        ? selectedMobileIdx
+        : CLOCKWISE_SEQUENCE[cyclePos];
+  const activeNode = ORBIT_NODES[activeIdx] ?? ORBIT_NODES[0];
+  const activeStep = methodology.steps[activeIdx] ?? methodology.steps[0];
+
+  const getDesktopOffsetClass = (idx: number) => {
+    switch (idx) {
+      case 0:
+        return "lg:justify-self-end lg:mr-[106px] xl:mr-[124px]";
+      case 1:
+        return "lg:justify-self-start lg:ml-[106px] xl:ml-[124px]";
+      case 2:
+        return "lg:justify-self-end lg:mr-[168px] xl:mr-[190px]";
+      case 3:
+        return "lg:justify-self-start lg:ml-[168px] xl:ml-[190px]";
+      case 4:
+        return "lg:justify-self-end lg:mr-[106px] xl:mr-[124px]";
+      case 5:
+        return "lg:justify-self-start lg:ml-[106px] xl:ml-[124px]";
+      default:
+        return "";
+    }
+  };
+
+  return (
+    <div className="relative rounded-[32px] bg-[#FAFBFD] dark:bg-[#0E1119] border border-black/[0.04] dark:border-white/8 px-5 sm:px-9 md:px-12 py-12 sm:py-16 overflow-hidden">
+      {/* Subtle atmospheric corner sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#165DFF]/[0.05] dark:bg-[#165DFF]/12 blur-3xl"
+      />
+
+      {/* Editorial Asymmetric Header */}
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+        <div className="lg:col-span-7">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#165DFF] dark:text-[#5B92FF]">
+            {methodology.kicker}
+          </div>
+          <h2 className="mt-3 font-display text-[42px] sm:text-[56px] md:text-[64px] leading-[1.01] tracking-[-0.025em] font-normal text-[#131313] dark:text-[#F4F5F8]">
+            {methodology.headlineLine1}
+            <br />
+            {methodology.headlineLine2}
+            <span className="text-[#165DFF] dark:text-[#5B92FF]">.</span>
+          </h2>
+        </div>
+
+        <div className="lg:col-span-5 lg:border-l border-black/15 dark:border-white/15 lg:pl-7 py-1">
+          <p className="text-sm sm:text-[15px] leading-relaxed text-[#52525B] dark:text-[#A1A7B8] max-w-md">
+            {methodology.subtitle}
+          </p>
+        </div>
+      </div>
+
+      {/* MOBILE & TABLET (< lg): Hexagonal Radial Wheel + Active Detail Card + Dark Editorial Banner */}
+      <div className="lg:hidden mt-10">
+        {/* Hexagonal 6-Pill Orbit Wheel */}
+        <div className="relative mx-auto max-w-[380px] py-1">
+          {/* Background SVG Ring + Centered Glowing Blue ↗ Orb */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            <div className="relative w-[238px] h-[238px] sm:w-[258px] sm:h-[258px] rounded-full border border-[#165DFF]/22 flex items-center justify-center">
+              <div className="w-24 h-24 rounded-full bg-[radial-gradient(circle_at_42%_38%,rgba(160,192,255,0.75)_0%,rgba(104,152,255,0.48)_52%,rgba(220,233,255,0.18)_100%)] dark:bg-[radial-gradient(circle_at_42%_38%,rgba(37,104,255,0.58)_0%,rgba(22,93,255,0.28)_60%,rgba(20,23,32,0.5)_100%)] shadow-[0_14px_38px_rgba(22,93,255,0.24)] flex items-center justify-center">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-[#131313] dark:text-white"
+                >
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Tier Hexagonal Pill Arrangement: 12h, (10h + 2h), center orb gap, (8h + 4h), 6h */}
+          <div className="relative z-10 flex flex-col gap-3.5">
+            {/* 12 o'clock: 0 (Atraer mejores clientes) */}
+            <div className="flex justify-center">
+              <MobileOrbitPill
+                step={methodology.steps[0]}
+                active={activeIdx === 0}
+                onSelect={() => setSelectedMobileIdx(0)}
+              />
+            </div>
+
+            {/* 10 o'clock (5: Expandir el negocio) & 2 o'clock (1: Convertir más ventas) */}
+            <div className="flex items-center justify-between gap-2">
+              <MobileOrbitPill
+                step={methodology.steps[5]}
+                active={activeIdx === 5}
+                onSelect={() => setSelectedMobileIdx(5)}
+              />
+              <MobileOrbitPill
+                step={methodology.steps[1]}
+                active={activeIdx === 1}
+                onSelect={() => setSelectedMobileIdx(1)}
+              />
+            </div>
+
+            {/* Breathing space for center glowing ↗ orb */}
+            <div aria-hidden="true" className="h-14" />
+
+            {/* 8 o'clock (4: Ordenar equipos y procesos) & 4 o'clock (2: Vender en más canales) */}
+            <div className="flex items-center justify-between gap-2">
+              <MobileOrbitPill
+                step={methodology.steps[4]}
+                active={activeIdx === 4}
+                onSelect={() => setSelectedMobileIdx(4)}
+              />
+              <MobileOrbitPill
+                step={methodology.steps[2]}
+                active={activeIdx === 2}
+                onSelect={() => setSelectedMobileIdx(2)}
+              />
+            </div>
+
+            {/* 6 o'clock: 3 (Lograr que vuelvan) */}
+            <div className="flex justify-center">
+              <MobileOrbitPill
+                step={methodology.steps[3]}
+                active={activeIdx === 3}
+                onSelect={() => setSelectedMobileIdx(3)}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Active Solution Detail Card + Overlapping Dark Closing Quote Banner */}
+        <div className="mt-8 mx-auto max-w-[440px]">
+          <Link
+            href={methodology.discoverHref}
+            className="group relative block overflow-hidden rounded-t-[26px] rounded-b-[18px] bg-white dark:bg-[#141720] px-6 pt-6 pb-11 border border-black/[0.05] dark:border-white/10 shadow-[0_12px_34px_rgba(19,19,19,0.05)]"
+          >
+            {/* Electric-blue curved wave accent at bottom-right matching reference */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-11 -right-6 w-48 h-24 rounded-t-full bg-gradient-to-tr from-[#3B7BFF] via-[#165DFF] to-[#699EFF] opacity-90"
+            />
+
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <SolutionStepIcon icon={activeStep.icon} active size={26} />
+                <h3 className="font-display text-[25px] leading-[1.08] font-normal text-[#131313] dark:text-[#F4F5F8]">
+                  {activeStep.title}
+                </h3>
+              </div>
+              <ArrowRight
+                size={18}
+                strokeWidth={1.7}
+                aria-hidden="true"
+                className="text-[#131313] dark:text-[#F4F5F8] shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </div>
+
+            <p className="relative z-10 mt-3 text-[14px] leading-relaxed text-[#52525B] dark:text-[#A1A7B8] pr-6">
+              {activeStep.description}
+            </p>
+          </Link>
+
+          {/* Dark Editorial Closing Banner */}
+          <div className="relative z-20 -mt-4 rounded-[24px] bg-[#171719] dark:bg-[#1A2130] px-5 sm:px-6 py-5 text-white flex items-center justify-between gap-4 shadow-[0_18px_40px_rgba(0,0,0,0.22)] border border-white/8">
+            <p className="font-display italic text-[19px] sm:text-[21px] leading-[1.18] font-normal text-white/95">
+              {methodology.mobileQuoteLine1}
+              <br />
+              {methodology.mobileQuoteLine2}
+            </p>
+            <Link
+              href={methodology.discoverHref}
+              className="inline-flex items-center gap-1.5 border-b border-white/70 pb-1 text-xs font-medium text-white whitespace-nowrap shrink-0 hover:text-[#93BEFF] hover:border-[#93BEFF] transition-colors"
+            >
+              <span>{methodology.discoverLabel}</span>
+              <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* DESKTOP (lg+): Interactive Orbital Hub + 6 Pill Cards */}
+      <div
+        className="hidden lg:block relative mt-16"
+        onMouseLeave={() => setHoveredIdx(null)}
+      >
+        {/* Desktop Central Orbit Ring + Glowing Core */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none"
+        >
+          <div className="relative w-[420px] h-[420px] flex items-center justify-center">
+            {/* Soft outer radial aura */}
+            <div
+              className={`absolute w-[290px] h-[290px] rounded-full bg-[radial-gradient(circle,rgba(22,93,255,0.22)_0%,rgba(22,93,255,0.06)_54%,transparent_74%)] transition-transform duration-500 ease-out ${
+                hoveredIdx !== null ? "scale-108" : "scale-100"
+              }`}
+            />
+
+            {/* SVG Orbital Ring, Active Spoke & 6 Anchor Dots */}
+            <svg
+              viewBox="0 0 420 420"
+              className="absolute inset-0 w-full h-full overflow-visible"
+            >
+              <defs>
+                <linearGradient
+                  id="orbitSpokeGrad"
+                  x1="210"
+                  y1="210"
+                  x2={activeNode.x}
+                  y2={activeNode.y}
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#165DFF" stopOpacity="0.05" />
+                  <stop offset="100%" stopColor="#165DFF" stopOpacity="0.55" />
+                </linearGradient>
+              </defs>
+
+              {/* Main thin orbital circumference */}
+              <circle
+                cx="210"
+                cy="210"
+                r="168"
+                fill="none"
+                stroke="#165DFF"
+                strokeOpacity="0.24"
+                strokeWidth="1.15"
+              />
+
+              {/* Active radial beam connecting center orb to active card node */}
+              <line
+                x1="210"
+                y1="210"
+                x2={activeNode.x}
+                y2={activeNode.y}
+                stroke="url(#orbitSpokeGrad)"
+                strokeWidth="1.4"
+                strokeDasharray="3 3"
+                className="transition-all duration-300"
+              />
+
+              {/* 6 Circumference Nodes */}
+              {ORBIT_NODES.map((node, idx) => {
+                const isNodeActive = activeIdx === idx;
+                return (
+                  <g key={idx}>
+                    {isNodeActive && (
+                      <circle
+                        cx={node.x}
+                        cy={node.y}
+                        r={11}
+                        fill="#165DFF"
+                        opacity={0.18}
+                      />
+                    )}
+                    <circle
+                      cx={node.x}
+                      cy={node.y}
+                      r={isNodeActive ? 5 : 3.4}
+                      fill="#165DFF"
+                      stroke="#FAFBFD"
+                      strokeWidth={isNodeActive ? 1.6 : 1}
+                      className="transition-all duration-300"
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+
+            {/* Center Frosted Periwinkle-Blue Core Orb */}
+            <div
+              className={`relative z-10 flex flex-col items-center justify-center w-[156px] h-[156px] rounded-full bg-[radial-gradient(circle_at_42%_36%,rgba(165,196,255,0.72)_0%,rgba(114,160,255,0.48)_48%,rgba(220,233,255,0.30)_100%)] dark:bg-[radial-gradient(circle_at_42%_36%,rgba(37,104,255,0.55)_0%,rgba(22,93,255,0.28)_55%,rgba(20,23,32,0.65)_100%)] backdrop-blur-md border border-white/60 dark:border-white/15 shadow-[0_20px_50px_rgba(22,93,255,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                hoveredIdx !== null ? "scale-[1.05]" : "scale-100"
+              }`}
+            >
+              <svg
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.85"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`text-[#131313] dark:text-white transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  hoveredIdx !== null
+                    ? "translate-x-0.5 -translate-y-0.5 scale-105 text-[#165DFF] dark:text-white"
+                    : ""
+                }`}
+              >
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+              <span className="mt-1 text-[10px] font-semibold tracking-[0.12em] text-[#165DFF]/80 dark:text-[#93BEFF] tabular-nums">
+                0{activeIdx + 1} / 06
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 6 Floating Stadium Pill Cards */}
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-y-7 items-center">
+          {methodology.steps.map((step, idx) => {
+            const isActive = activeIdx === idx;
+            const offsetClass = getDesktopOffsetClass(idx);
+
+            return (
+              <Link
+                key={step.id}
+                href={methodology.discoverHref}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onFocus={() => setHoveredIdx(idx)}
+                onBlur={() => setHoveredIdx(null)}
+                className={`group ${offsetClass} w-full lg:w-[308px] xl:w-[364px] rounded-[32px] sm:rounded-full bg-white dark:bg-[#141720] px-6 py-4 sm:px-7 sm:py-5 border transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#165DFF] ${
+                  isActive
+                    ? "-translate-y-1 border-[#165DFF]/35 dark:border-[#5B92FF]/45 shadow-[0_20px_48px_rgba(22,93,255,0.13)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.55)]"
+                    : "border-black/[0.05] dark:border-white/10 shadow-[0_12px_34px_rgba(19,19,19,0.05)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.38)] hover:-translate-y-1 hover:border-[#165DFF]/30"
+                }`}
+              >
+                <div className="flex items-center gap-4 min-w-0">
+                  <SolutionStepIcon icon={step.icon} active={isActive} />
+                  <div className="min-w-0">
+                    <h3 className="font-display text-[21px] sm:text-[23px] leading-[1.1] font-medium text-[#131313] dark:text-[#F4F5F8] transition-colors group-hover:text-[#165DFF] dark:group-hover:text-white">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-snug text-[#666666] dark:text-[#A1A7B8]">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+
+                <ArrowRight
+                  size={16}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                  className={`shrink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    isActive
+                      ? "translate-x-1 text-[#165DFF] dark:text-[#5B92FF]"
+                      : "text-[#3F3F46] dark:text-[#8A91A5] group-hover:translate-x-1 group-hover:text-[#165DFF]"
+                  }`}
+                />
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom-left Editorial "DESCUBRÍ CÓMO ───────>" Action (Desktop) */}
+      <div className="hidden lg:flex relative z-10 mt-14 items-center">
+        <Link
+          href={methodology.discoverHref}
+          className="group inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#131313] dark:text-[#F4F5F8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#165DFF]"
+        >
+          <span className="border-b border-[#131313] dark:border-[#F4F5F8] pb-1 transition-colors group-hover:text-[#165DFF] group-hover:border-[#165DFF] dark:group-hover:text-[#5B92FF] dark:group-hover:border-[#5B92FF]">
+            {methodology.discoverLabel}
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-flex items-center text-[#131313] dark:text-[#F4F5F8] transition-colors group-hover:text-[#165DFF] dark:group-hover:text-[#5B92FF]"
+          >
+            <span className="h-[1px] w-10 bg-current transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-16" />
+            <ArrowRight size={15} strokeWidth={1.6} className="-ml-1.5" />
+          </span>
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 function CaseStackTagLogo({ tag }: { tag: string }) {
   const key = tag.toLowerCase();
@@ -418,11 +936,166 @@ function CompanyCaseCover({
   );
 }
 
-const CASE_AREAS: ("All" | CaseExperienceItem["area"])[] = [
+function EditorialRealitiesGrid({
+  realities,
+}: {
+  realities: {
+    humanLimitation: EditorialRealityBlock;
+    familyBusiness: EditorialRealityBlock;
+  };
+}) {
+  const { humanLimitation, familyBusiness } = realities;
+
+  return (
+    <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      {/* Dark Editorial Card — El Problema Humano */}
+      <article className="flex flex-col justify-between rounded-[28px] bg-[#131313] dark:bg-[#141720] p-7 sm:p-9 border border-black/10 dark:border-white/10 text-white shadow-[0_20px_48px_rgba(19,19,19,0.12)]">
+        <div>
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#699EFF]">
+            {humanLimitation.kicker}
+          </span>
+          <h3 className="mt-3.5 font-display text-[29px] sm:text-[35px] leading-[1.08] font-normal text-white [text-wrap:balance]">
+            {humanLimitation.title}
+          </h3>
+          <p className="mt-4 text-sm leading-relaxed text-white/80">
+            {humanLimitation.body}
+          </p>
+
+          <div className="mt-5 border-l-2 border-[#165DFF] pl-4 space-y-1.5">
+            <p className="text-sm font-semibold text-white">
+              {humanLimitation.highlight}
+            </p>
+            <p className="font-display italic text-[18px] leading-snug text-white/85">
+              {humanLimitation.closing}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-7 pt-4 border-t border-white/12">
+          <Link
+            href={humanLimitation.ctaHref}
+            className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-white hover:text-[#93BEFF] transition-colors"
+          >
+            <span>{humanLimitation.ctaLabel}</span>
+            <ArrowRight
+              size={14}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
+      </article>
+
+      {/* Light Editorial Card — Empresas Familiares */}
+      <article className="flex flex-col justify-between rounded-[28px] bg-[#F7F7F7] dark:bg-[#181C27] p-7 sm:p-9 border border-black/5 dark:border-white/10">
+        <div>
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#165DFF] dark:text-[#5B92FF]">
+            {familyBusiness.kicker}
+          </span>
+          <h3 className="mt-3.5 font-display text-[29px] sm:text-[35px] leading-[1.08] font-normal text-[#131313] dark:text-[#F4F5F8] [text-wrap:balance]">
+            {familyBusiness.title}
+          </h3>
+          <p className="mt-4 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
+            {familyBusiness.body}
+          </p>
+
+          <div className="mt-5 border-l-2 border-[#165DFF] dark:border-[#5B92FF] pl-4 space-y-1.5">
+            <p className="text-sm font-semibold text-[#131313] dark:text-[#F4F5F8]">
+              {familyBusiness.highlight}
+            </p>
+            <p className="font-display italic text-[18px] leading-snug text-[#3F3F46] dark:text-[#C5CAD8]">
+              {familyBusiness.closing}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-7 pt-4 border-t border-black/8 dark:border-white/10">
+          <Link
+            href={familyBusiness.ctaHref}
+            className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#131313] dark:text-[#F4F5F8] hover:text-[#165DFF] dark:hover:text-[#5B92FF] transition-colors"
+          >
+            <span>{familyBusiness.ctaLabel}</span>
+            <ArrowRight
+              size={14}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function DiagnosticProcessStrip({
+  process,
+}: {
+  process: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    outcomeLabel: string;
+    phases: DiagnosticPhaseItem[];
+  };
+}) {
+  return (
+    <div className="mt-10 rounded-[28px] bg-white dark:bg-[#0E1119] p-6 sm:p-8 md:p-10 border border-black/6 dark:border-white/10">
+      <div className="max-w-2xl">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#165DFF] dark:text-[#5B92FF]">
+          {process.kicker}
+        </div>
+        <h3 className="mt-2.5 font-display text-3xl sm:text-[40px] leading-[1.08] font-normal text-[#131313] dark:text-[#F4F5F8] [text-wrap:balance]">
+          {process.title}
+        </h3>
+        <p className="mt-2.5 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
+          {process.subtitle}
+        </p>
+      </div>
+
+      <div className="mt-8 pt-7 border-t border-black/8 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-black/8 dark:lg:divide-white/10">
+        {process.phases.map((phase, idx) => (
+          <div
+            key={phase.number}
+            className={`flex flex-col justify-between ${
+              idx > 0 ? "lg:pl-6" : ""
+            } ${idx < process.phases.length - 1 ? "lg:pr-5" : ""}`}
+          >
+            <div>
+              <span className="text-xs font-semibold text-[#165DFF] dark:text-[#5B92FF] tabular-nums">
+                {phase.number}.
+              </span>
+              <h4 className="mt-2 font-display text-2xl leading-[1.12] font-normal text-[#131313] dark:text-[#F4F5F8]">
+                {phase.title}
+              </h4>
+              <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
+                {phase.description}
+              </p>
+            </div>
+
+            <div className="mt-4 pt-3 border-t border-black/6 dark:border-white/8 text-xs">
+              <span className="font-semibold text-[#131313] dark:text-[#F4F5F8]">
+                {process.outcomeLabel}:{" "}
+              </span>
+              <span className="text-[#3F3F46] dark:text-[#C5CAD8]">
+                {phase.outcome}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const CASE_AREAS: ("All" | CaseExperienceArea)[] = [
   "All",
-  "Ecommerce & Mercado Libre",
-  "Equipos & Conversión",
-  "Adquisición & Expansión",
+  "Ecommerce y omnicanalidad",
+  "Equipos y conversión",
+  "Adquisición y crecimiento",
+  "Retención y rentabilidad",
+  "Expansión comercial",
 ];
 
 export function HomePageView() {
@@ -498,6 +1171,10 @@ export function HomePageView() {
               />
             </div>
 
+            <p className="mt-4 mx-auto max-w-lg text-xs sm:text-[13px] leading-relaxed text-white/85">
+              {hero.microcopy}
+            </p>
+
             <HeroFannedCards />
           </div>
         </div>
@@ -557,6 +1234,10 @@ export function HomePageView() {
               </article>
             ))}
           </div>
+
+          <p className="mt-8 text-center font-display italic text-xl sm:text-2xl text-[#3F3F46] dark:text-[#C5CAD8] max-w-2xl mx-auto">
+            {metrics.closingNote}
+          </p>
         </div>
       </section>
 
@@ -717,7 +1398,7 @@ export function HomePageView() {
                       {service.title}
                     </h3>
 
-                    <p className="mt-3.5 text-[15px] leading-relaxed text-[#52525B] dark:text-[#A1A7B8] line-clamp-2">
+                    <p className="mt-3.5 text-[15px] leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
                       {service.summary}
                     </p>
                   </div>
@@ -743,52 +1424,14 @@ export function HomePageView() {
         </div>
       </section>
 
-      {/* 5. METODOLOGÍA + TECNOLOGÍAS DE EJECUCIÓN */}
+      {/* 5. SOLUCIONES (ORBITAL HUB INTERACTIVO) + REALIDADES HUMANAS + METODOLOGÍA + CAPACIDAD TÉCNICA */}
       <section id="metodologia" className="py-12 md:py-22 px-4 md:px-6">
         <div className="mx-auto max-w-[1200px]">
-          <div className="mx-auto max-w-2xl text-center">
-            <SectionKicker label={methodology.kicker} />
-            <ScrollRevealHeading
-              as="h2"
-              segments={[
-                { text: methodology.headlinePrefix },
-                { text: methodology.headlineItalic, italic: true },
-                { text: methodology.headlineSuffix },
-              ]}
-              className="mt-5 text-[38px] sm:text-[50px] md:text-[56px] leading-[1.06] text-[#131313] dark:text-[#F4F5F8]"
-            />
-            <p className="mt-4 text-base text-[#52525B] dark:text-[#A1A7B8] max-w-xl mx-auto">
-              {methodology.subtitle}
-            </p>
-          </div>
+          <SolutionsOrbitBlock methodology={methodology} />
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {methodology.steps.map((step) => (
-              <article
-                key={step.id}
-                className="flex flex-col justify-between rounded-[26px] bg-[#F7F7F7] dark:bg-[#141720] p-6 sm:p-7 border border-black/5 dark:border-white/10"
-              >
-                <div>
-                  <div className="text-xs font-semibold text-[#165DFF] dark:text-[#5B92FF] tabular-nums">
-                    {step.number}
-                  </div>
-                  <h3 className="mt-3 font-display text-2xl sm:text-[26px] leading-tight font-normal text-[#131313] dark:text-[#F4F5F8]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
-                    {step.description}
-                  </p>
-                </div>
+          <EditorialRealitiesGrid realities={methodology.realities} />
 
-                <div className="mt-6 pt-4 border-t border-black/6 dark:border-white/10 text-xs text-[#131313] dark:text-[#E4E7EE]">
-                  <span className="font-semibold text-[#165DFF] dark:text-[#5B92FF]">
-                    {methodology.deliverablePrefix}
-                  </span>{" "}
-                  {step.deliverable}
-                </div>
-              </article>
-            ))}
-          </div>
+          <DiagnosticProcessStrip process={methodology.process} />
 
           {/* Integrated Technology & Operational Tooling Sub-block */}
           <div className="mt-10 rounded-[28px] bg-[#F7F7F7] dark:bg-[#141720] p-6 sm:p-8 md:p-10 border border-black/5 dark:border-white/10">
@@ -919,12 +1562,30 @@ export function HomePageView() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {filteredCases.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between rounded-[28px] bg-[#F7F7F7] dark:bg-[#141720] p-6 sm:p-7 border border-black/5 dark:border-white/10 transition-transform duration-300 hover:-translate-y-1"
-              >
+          <div
+            className={`mt-12 grid grid-cols-1 gap-6 ${
+              filteredCases.length === 5
+                ? "md:grid-cols-2 lg:grid-cols-6"
+                : filteredCases.length === 1
+                  ? "max-w-xl mx-auto"
+                  : "lg:grid-cols-3"
+            }`}
+          >
+            {filteredCases.map((item, idx) => {
+              const spanClass =
+                filteredCases.length === 5
+                  ? idx < 3
+                    ? "lg:col-span-2"
+                    : idx === 4
+                      ? "md:col-span-2 lg:col-span-3"
+                      : "lg:col-span-3"
+                  : "";
+
+              return (
+                <article
+                  key={item.id}
+                  className={`${spanClass} flex flex-col justify-between rounded-[28px] bg-[#F7F7F7] dark:bg-[#141720] p-6 sm:p-7 border border-black/5 dark:border-white/10 transition-transform duration-300 hover:-translate-y-1`}
+                >
                 <div>
                   <span className="inline-block rounded-full bg-[#EEF4FF] dark:bg-[#165DFF]/20 px-3 py-1 text-[11px] font-semibold text-[#165DFF] dark:text-[#8BB3FF]">
                     {item.tag}
@@ -978,7 +1639,8 @@ export function HomePageView() {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1038,6 +1700,10 @@ export function HomePageView() {
               </p>
               <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#52525B] dark:text-[#A1A7B8]">
                 {aboutRonan.secondParagraph}
+              </p>
+
+              <p className="mt-5 border-l-2 border-[#165DFF] dark:border-[#5B92FF] pl-4 text-sm sm:text-[15px] font-semibold leading-relaxed text-[#131313] dark:text-[#F4F5F8]">
+                {aboutRonan.closingConviction}
               </p>
 
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1126,8 +1792,11 @@ export function HomePageView() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-5 pt-4 border-t border-white/15 text-xs leading-relaxed text-white/80">
+                  <p className="mt-5 pt-4 border-t border-white/15 text-xs font-semibold leading-relaxed text-white/95">
                     {finalCta.referenceNote}
+                  </p>
+                  <p className="mt-2 text-[11.5px] leading-relaxed text-white/75">
+                    {finalCta.microcopy}
                   </p>
                 </div>
               </div>
@@ -1177,6 +1846,9 @@ export function AboutPageView() {
             </p>
             <p className="mt-3 text-base text-[#52525B] dark:text-[#A1A7B8] leading-relaxed">
               {aboutRonan.secondParagraph}
+            </p>
+            <p className="mt-5 border-l-2 border-[#165DFF] dark:border-[#5B92FF] pl-4 text-sm sm:text-[15px] font-semibold leading-relaxed text-[#131313] dark:text-[#F4F5F8]">
+              {aboutRonan.closingConviction}
             </p>
 
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1306,7 +1978,12 @@ export function FeaturesPageView() {
           })}
         </div>
 
-        <div className="mx-auto mt-16 max-w-[1160px] rounded-[28px] bg-[#F7F7F7] dark:bg-[#141720] p-7 sm:p-10 border border-black/5 dark:border-white/10">
+        <div className="mx-auto mt-10 max-w-[1160px]">
+          <EditorialRealitiesGrid realities={methodology.realities} />
+          <DiagnosticProcessStrip process={methodology.process} />
+        </div>
+
+        <div className="mx-auto mt-10 max-w-[1160px] rounded-[28px] bg-[#F7F7F7] dark:bg-[#141720] p-7 sm:p-10 border border-black/5 dark:border-white/10">
           <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#131313] dark:text-[#F4F5F8]">
             {methodology.techStack.title}
           </h2>
@@ -1413,9 +2090,13 @@ export function ContactPageView({ plan }: { plan: string }) {
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 pt-4 border-t border-black/8 dark:border-white/10 text-xs text-[#666666] dark:text-[#8A91A5]">
-                <div>{SITE_CONFIG.brandName} · {SITE_CONFIG.tagline}</div>
-                <div className="mt-1">{SITE_CONFIG.scopeLabel}</div>
+              <div className="mt-5 pt-4 border-t border-black/8 dark:border-white/10 text-xs">
+                <p className="font-semibold text-[#131313] dark:text-[#F4F5F8] leading-relaxed">
+                  {finalCta.referenceNote}
+                </p>
+                <p className="mt-1.5 text-[11.5px] text-[#666666] dark:text-[#8A91A5] leading-relaxed">
+                  {finalCta.microcopy}
+                </p>
               </div>
             </div>
           </div>

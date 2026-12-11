@@ -53,8 +53,27 @@ export interface MethodologyStepItem {
   id: string;
   number: string;
   title: string;
+  mobileLine1: string;
+  mobileLine2: string;
   description: string;
-  deliverable: string;
+  icon: "users" | "chart" | "cart" | "heart" | "team" | "rocket";
+}
+
+export interface EditorialRealityBlock {
+  kicker: string;
+  title: string;
+  body: string;
+  highlight: string;
+  closing: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface DiagnosticPhaseItem {
+  number: string;
+  title: string;
+  description: string;
+  outcome: string;
 }
 
 export interface TechStackCategory {
@@ -78,10 +97,17 @@ export interface ExpansionPillar {
   description: string;
 }
 
+export type CaseExperienceArea =
+  | "Ecommerce y omnicanalidad"
+  | "Equipos y conversión"
+  | "Adquisición y crecimiento"
+  | "Retención y rentabilidad"
+  | "Expansión comercial";
+
 export interface CaseExperienceItem {
   id: string;
   slug: string;
-  area: "Ecommerce & Mercado Libre" | "Equipos & Conversión" | "Adquisición & Expansión";
+  area: CaseExperienceArea;
   tag: string;
   title: string;
   context: string;
@@ -125,9 +151,10 @@ export const SITE_CONFIG = {
   defaultTitle: "Ronan Lavorato | Revenue Growth & Commercial Strategy",
   titleTemplate: "%s | Ronan Lavorato",
   defaultDescription:
-    "Dirección comercial y Revenue Growth para empresas en operación (+USD 100K). Adquisición, conversión, retención, recompra, ecommerce omnicanal y expansión de mercados.",
+    "Dirección comercial, estrategia y Revenue Growth para empresas en operación. Identificación de cuellos de botella, estructura comercial, adquisición, conversión, retención y expansión.",
   keywords: [
     "Ronan Lavorato",
+    "Growth Sepia",
     "Revenue Growth",
     "Commercial Strategy",
     "Dirección Comercial",
@@ -136,6 +163,7 @@ export const SITE_CONFIG = {
     "Retención y LTV",
     "Omnicanalidad y Ecommerce",
     "Mercado Libre",
+    "Profesionalización de Empresas Familiares",
     "Expansión de Mercados",
   ],
   locale: "es_AR",
@@ -149,50 +177,54 @@ export const SITE_CONFIG = {
 export const NAVIGATION = {
   primaryLinks: [
     { label: "Inicio", href: "/" },
-    { label: "Servicios", href: "/#servicios" },
+    { label: "Áreas", href: "/#servicios" },
     { label: "Casos", href: "/#casos" },
     { label: "Sobre Ronan", href: "/#sobre-ronan" },
   ] satisfies NavLinkItem[],
   pagesMenu: [
-    { label: "Inicio (10 secciones)", href: "/" },
-    { label: "Servicios y Metodología", href: "/features" },
+    { label: "Inicio", href: "/" },
+    { label: "Áreas y Metodología", href: "/features" },
     { label: "Modelos de Trabajo", href: "/pricing" },
     { label: "Casos y Análisis", href: "/blog" },
     { label: "Sobre Ronan Lavorato", href: "/about" },
     { label: "Evaluación Estratégica", href: "/contact" },
   ] satisfies NavLinkItem[],
   cta: {
-    label: "Evaluar crecimiento",
+    label: "Evaluar mi operación",
     href: "/#evaluacion",
   },
 } as const;
 
 export const HERO_CONTENT = {
-  kicker: "Ronan Lavorato | Revenue Growth & Commercial Strategy",
-  headlinePrefix: "Dirección y ejecución comercial para",
-  headlineItalic: "escalar",
-  headlineSuffix: "tu facturación",
+  kicker: "REVENUE GROWTH · DIRECCIÓN COMERCIAL · ESTRATEGIA",
+  headlinePrefix: "Tu negocio no siempre necesita vender más. A veces necesita",
+  headlineItalic: "trabajar",
+  headlineSuffix: "diferente.",
   subtitle:
-    "Ayudo a empresas en operación (USD 100K+) a identificar oportunidades de crecimiento, optimizar su estructura comercial y escalar ingresos mediante adquisición, conversión, recompra y operaciones omnicanal.",
+    "Acompaño a empresas en crecimiento a identificar qué está frenando su operación, ordenar su estructura comercial y convertir oportunidades en rentabilidad. Porque crecer no depende solamente de cuánto vendés, sino de cómo decidís y quién se hace responsable de que las cosas sucedan.",
   primaryCta: {
-    label: "Evaluar oportunidades de crecimiento",
+    label: "Evaluar mi operación",
     href: "/#evaluacion",
   },
   secondaryCta: {
-    label: "Analizar mi operación comercial",
-    href: "/#servicios",
+    label: "Conocer cómo trabajo",
+    href: "/#metodologia",
   },
+  microcopy:
+    "Para empresas en marcha que quieren dar el próximo salto sin perder el control de su operación.",
   backdropImage: "/images/hero-sky.jpg",
   backdropAlt: "Cielo despejado detrás de la propuesta comercial de Ronan Lavorato",
 } as const;
 
 export const METRICS_CONTENT = {
-  kicker: "Indicadores de trayectoria",
-  headlinePrefix: "Experiencia respaldada por",
-  headlineItalic: "ejecución",
-  headlineSuffix: "comercial verificable",
+  kicker: "EXPERIENCIA RESPALDADA POR EJECUCIÓN",
+  headlinePrefix: "Los resultados importan. Pero entender",
+  headlineItalic: "cómo se consiguieron",
+  headlineSuffix: "importa todavía más.",
   subtitle:
-    "Cifras reales construidas liderando aperturas de mercado, formación de fuerzas de ventas y operaciones directas en ecommerce, retail, EdTech y B2C.",
+    "Experiencia construyendo, liderando y escalando operaciones comerciales en distintos mercados e industrias.",
+  closingNote:
+    "No son solamente números. Son años de trabajar con personas, procesos, decisiones y objetivos comerciales reales.",
   sectorPills: [
     "Ecommerce & D2C",
     "Mercado Libre & Marketplaces",
@@ -205,18 +237,18 @@ export const METRICS_CONTENT = {
       id: "international-markets",
       value: 15,
       prefix: "+",
-      label: "Mercados internacionales",
+      label: "Mercados internacionales desarrollados",
       context:
-        "Experiencia directa en apertura, adaptación comercial y desarrollo de operaciones en más de 15 mercados.",
+        "Operaciones comerciales abiertas, adaptadas y gestionadas en distintas realidades de mercado.",
     },
     {
       id: "direct-revenue",
       value: 3,
-      prefix: "+",
-      suffix: "M USD",
-      label: "Facturación generada",
+      prefix: "+USD ",
+      suffix: "M",
+      label: "En facturación generada",
       context:
-        "Más de USD 3 millones generados en operaciones comerciales, cierres y escalamiento de ventas.",
+        "Resultados construidos sobre adquisición, conversión, retención y escalamiento comercial real.",
     },
     {
       id: "trained-closers",
@@ -224,7 +256,7 @@ export const METRICS_CONTENT = {
       prefix: "+",
       label: "Vendedores y closers capacitados",
       context:
-        "Profesionales entrenados en procesos de venta consultiva, calificación, manejo de objeciones y cierre.",
+        "Equipos formados en procesos comerciales, criterio de decisión, objeciones y cierre.",
     },
     {
       id: "coaching-sessions",
@@ -232,29 +264,29 @@ export const METRICS_CONTENT = {
       prefix: "+",
       label: "Sesiones de coaching comercial",
       context:
-        "Auditorías operativas de ventas, seguimiento de indicadores y acompañamiento directo de performance.",
+        "Trabajo directo con equipos sobre conversaciones reales, indicadores y responsabilidad diaria.",
     },
   ] satisfies StatMetric[],
 } as const;
 
 export const PROBLEMS_CONTENT = {
-  kicker: "Resultados en operaciones reales",
-  headlinePrefix: "Impacto comprobado en",
-  headlineItalic: "facturación",
-  headlineSuffix: "equipos y expansión",
+  kicker: "CRECIMIENTO EN OPERACIONES REALES",
+  headlinePrefix: "El crecimiento se demuestra en la",
+  headlineItalic: "operación,",
+  headlineSuffix: "no en una presentación.",
   subtitle:
-    "Casos reales liderando aceleración de ingresos, apertura de canales digitales, estructuración de equipos comerciales y automatización con IA.",
+    "Cada negocio tiene sus propias limitaciones. El trabajo consiste en encontrarlas, intervenirlas y convertirlas en oportunidades.",
   backdropImage: "/images/hero-sky.jpg",
-  backdropAlt: "Fondo atmosférico de la sección de resultados comprobados",
+  backdropAlt: "Fondo atmosférico de la sección de crecimiento en operaciones reales",
   cta: {
-    label: "Evaluar oportunidades de crecimiento",
+    label: "Evaluar mi operación",
     href: "/#evaluacion",
   },
   items: [
     {
       id: "lqmtm",
       company: "Lo Que Mastica Tu Mascota",
-      sector: "Cadena de Pet Shops · +17 sucursales · Retail",
+      sector: "Retail · Ecommerce · Omnicanalidad · +17 sucursales",
       visualType: "lqmtm",
       featured: true,
       image: "/images/cases/lqmtm-logo.png",
@@ -266,11 +298,11 @@ export const PROBLEMS_CONTENT = {
         "$0 → $50M Mercado Libre",
       ],
       description:
-        "De un negocio local a un ecosistema de ventas con +17 sucursales conectadas.",
+        "Más facturación, nuevos canales y una operación comercial más integrada.",
       kpis: [
         {
           value: "700Mill a 1000Mill",
-          label: "en 3 meses",
+          label: "De facturación alcanzada en 3 meses",
         },
         {
           value: "$0 → $50M",
@@ -279,17 +311,17 @@ export const PROBLEMS_CONTENT = {
         },
         {
           value: "+17",
-          label: "Sucursales conectadas a una estrategia comercial omnicanal",
+          label: "Sucursales integradas bajo una operación omnicanal",
         },
         {
           value: "360°",
-          label: "De la primera compra a la recompra",
+          label: "Estrategia de adquisición, conversión y recompra",
         },
       ],
-      headline: "De un negocio local a un ecosistema de ventas.",
+      headline: "Más facturación, nuevos canales y una operación comercial integrada.",
       paragraphs: [
-        "Expansión comercial desde La Plata hacia AMBA y nuevos mercados. Conectamos tiendas físicas, Meta Ads, Odoo y Mercado Libre bajo una misma estrategia de crecimiento.",
-        "Desarrollé un sistema de adquisición y retención que integra datos de consumo, comportamiento de compra y ciclos de reposición para convertir ventas aisladas en clientes recurrentes.",
+        "Desarrollo de Mercado Libre desde cero, integración de tiendas físicas con canales digitales y optimización comercial y operativa en plena expansión hacia AMBA.",
+        "Sistema de adquisición y recompra basado en datos de consumo y ciclos de reposición para transformar ventas aisladas en clientes recurrentes.",
       ],
       pillarsLine: "Adquisición · Conversión · Retención · Recompra",
       stackTags: [
@@ -302,19 +334,19 @@ export const PROBLEMS_CONTENT = {
     {
       id: "kodland",
       company: "Kodland",
-      sector: "EdTech Internacional · LATAM & España",
+      sector: "EdTech · Dirección comercial · Expansión internacional",
       visualType: "kodland",
       bentoPrimary: true,
       reachBadge: "Alcance: +10 mercados internacionales",
       expertiseLabel: "Tecnologías & Expertise",
       image: "/images/cases/kodland.png",
-      imageAlt: "Kodland — EdTech Internacional en LATAM y España",
+      imageAlt: "Kodland — Dirección comercial y expansión en LATAM y España",
       metrics: [
         "+$45K USD mes 2",
         "+30 personas lideradas",
       ],
       description:
-        "Liderazgo comercial y expansión internacional en más de 10 mercados.",
+        "Desarrollo de estructura comercial y crecimiento internacional.",
       kpis: [
         {
           value: "+$45K USD",
@@ -322,16 +354,16 @@ export const PROBLEMS_CONTENT = {
         },
         {
           value: "+30",
-          label: "Personas lideradas",
+          label: "Personas lideradas en equipos comerciales",
         },
         {
           value: "+1.000",
-          label: "Sesiones de coaching comercial",
+          label: "Sesiones de coaching comercial ejecutadas",
         },
       ],
-      headline: "Liderazgo comercial y expansión internacional.",
+      headline: "Desarrollo de estructura comercial y crecimiento internacional.",
       paragraphs: [
-        "Desarrollo de equipos de ventas, formación de líderes y vendedores, optimización de onboarding y estrategias de conversión. Operación comercial en más de 10 países, integrando CRM, gestión de objeciones y pasarelas de pago.",
+        "Liderazgo de más de 30 personas, formación de equipos y optimización de procesos de venta en más de 10 mercados, integrando CRM, manejo de objeciones y pasarelas de pago.",
       ],
       stackTags: [
         "Kommo CRM",
@@ -345,45 +377,46 @@ export const PROBLEMS_CONTENT = {
     {
       id: "rocket-tech-school",
       company: "Rocket Tech School",
-      sector: "EdTech · Expansión & Ventas B2B",
+      sector: "EdTech · Expansión comercial · Estructura B2B",
       visualType: "rts",
       image: "/images/cases/rts-logo.png",
       secondaryImage: "/images/cases/rts-hero.png",
-      imageAlt: "Rocket Tech School — Academia online internacional",
+      imageAlt: "Rocket Tech School — Expansión regional y estructura B2B",
       metrics: [
         "Apertura en 7 países",
         "Estructura B2B & Core Team",
       ],
       description:
-        "Apertura y despliegue comercial en 7 países, reordenamiento de la estructura comercial B2B y reclutamiento directo del core team para sostener la expansión regional.",
+        "Apertura comercial en 7 países, reordenamiento de la estructura B2B y contratación del core team para sostener el crecimiento regional con control.",
     },
     {
       id: "algonova",
       company: "Algonova",
-      sector: "EdTech · Retención, Procesos & IA",
+      sector: "EdTech · Retención · Automatización",
       visualType: "algonova",
       image: "/images/cases/algonova.webp",
       secondaryImage: "/images/cases/algonova-logo.svg",
-      imageAlt: "Algonova — Educación tecnológica internacional",
+      imageAlt: "Algonova — Duplicación de retención y automatización con IA",
       metrics: [
         "2x facturación en retención",
         "Automatización, IA & KPIs",
       ],
       description:
-        "Duplicación de la facturación en el área de retención integrando automatizaciones e inteligencia artificial, acompañada de la reestructuración de KPIs y un proceso operativo más simple y eficiente.",
+        "Duplicación de la facturación del área de retención mediante reestructuración de indicadores, automatización de procesos e incorporación de IA.",
     },
   ] satisfies ProblemItem[],
 } as const;
 
 export const SERVICES_CONTENT = {
-  kicker: "Áreas de intervención",
-  headlinePrefix: "Cinco palancas integradas de",
-  headlineItalic: "Revenue Growth",
-  headlineSuffix: "y dirección comercial",
+  kicker: "CINCO ÁREAS. UNA ESTRATEGIA DE CRECIMIENTO.",
+  headlinePrefix:
+    "No todos los negocios necesitan lo mismo. Pero todos necesitan saber dónde están perdiendo",
+  headlineItalic: "oportunidades.",
+  headlineSuffix: "",
   subtitle:
-    "Intervención ejecutiva sobre todo el ciclo de ingresos: desde la generación de demanda cualificada hasta la conversión, la recompra y la expansión de mercados.",
+    "Intervención directa sobre las cinco áreas que definen la facturación, la rentabilidad y la capacidad de crecer con orden.",
   cta: {
-    label: "Solicitar una evaluación estratégica",
+    label: "Evaluar mi operación",
     href: "/#evaluacion",
   },
   items: [
@@ -391,147 +424,242 @@ export const SERVICES_CONTENT = {
       id: "acquisition",
       number: "01",
       kicker: "01 · Adquisición",
-      title: "Revenue Growth & Acquisition",
-      summary: "Adquisición rentable y crecimiento de demanda.",
+      title: "Atraer mejores clientes.",
+      summary:
+        "Generar demanda de calidad sin convertir la inversión comercial en un gasto cada vez más difícil de sostener.",
       capabilities: [
         "Estrategia de adquisición B2B y B2C.",
-        "Performance y canales pagos.",
-        "Optimización del CAC.",
+        "Inversión rentable en canales pagos.",
+        "Control y optimización del CAC.",
       ],
     },
     {
       id: "conversion",
       number: "02",
       kicker: "02 · Conversión",
-      title: "Conversion & Sales Performance",
-      summary: "Optimización del embudo y rendimiento comercial.",
+      title: "Convertir oportunidades en ventas.",
+      summary:
+        "Detectar dónde se pierden clientes, por qué no se concretan las ventas y qué necesita cambiar el equipo.",
       capabilities: [
-        "Auditoría de funnels y puntos de fuga.",
-        "Procesos comerciales y CRM.",
-        "Conversión y productividad de equipos.",
+        "Diagnóstico de fugas en el embudo.",
+        "Procesos comerciales, seguimiento y CRM.",
+        "Cierre y rendimiento del equipo.",
       ],
     },
     {
       id: "retention",
       number: "03",
-      kicker: "03 · Retención y LTV",
-      title: "Retention, Loyalty & Repurchase",
+      kicker: "03 · Retención",
+      title: "Hacer que los clientes vuelvan.",
       summary:
-        "Sistemas para aumentar recompra, frecuencia y valor del cliente.",
+        "Construir relaciones comerciales que aumenten la frecuencia de compra y el valor de cada cliente.",
       capabilities: [
-        "Estrategias de retención y fidelización.",
-        "Automatización de recompra.",
-        "Segmentación, LTV y cross-selling.",
+        "Estrategias de fidelización y recompra.",
+        "Automatización del ciclo del cliente.",
+        "Frecuencia, LTV y cross-selling.",
       ],
     },
     {
       id: "omnichannel",
       number: "04",
       kicker: "04 · Omnicanalidad",
-      title: "Omnichannel & Ecommerce",
-      summary: "Integración de canales y crecimiento del comercio digital.",
+      title: "Vender más allá de un solo canal.",
+      summary:
+        "Conectar ecommerce, marketplaces, equipos comerciales y puntos físicos para que el negocio funcione como un sistema.",
       capabilities: [
-        "Ecommerce propio y marketplaces.",
-        "Integración online y offline.",
-        "Optimización del checkout.",
+        "Ecommerce propio y Mercado Libre.",
+        "Integración de canales digitales y físicos.",
+        "Rentabilidad y experiencia de compra.",
       ],
     },
     {
       id: "expansion",
       number: "05",
-      kicker: "05 · Estrategia y Expansión",
-      title: "Commercial Strategy & Market Expansion",
-      summary: "Estructuración comercial y expansión de mercados.",
+      kicker: "05 · Dirección y expansión",
+      title: "Preparar el negocio para crecer.",
+      summary:
+        "Desarrollar equipos, profesionalizar responsabilidades y abrir nuevas oportunidades comerciales sin perder el control.",
       capabilities: [
-        "Apertura de nuevos mercados.",
-        "Diseño de estructuras comerciales.",
-        "Dirección y desarrollo de equipos.",
+        "Diseño de estructuras y responsables.",
+        "Formación de líderes y equipos.",
+        "Apertura y desarrollo de mercados.",
       ],
     },
   ] satisfies ServiceAreaItem[],
 } as const;
 
 export const METHODOLOGY_CONTENT = {
-  kicker: "Metodología y herramientas",
-  headlinePrefix: "Del diagnóstico comercial a la",
-  headlineItalic: "implementación",
-  headlineSuffix: "orientada a resultados",
+  kicker: "Soluciones",
+  headlineLine1: "Convertimos",
+  headlineLine2: "estrategia en crecimiento",
   subtitle:
-    "No entrego diagnósticos teóricos desconectados de la realidad operativa. Trabajo sobre datos, procesos, canales y equipos para instalar capacidad real de ejecución.",
+    "Acompañamos a marcas y negocios a aumentar sus ventas, optimizar sus procesos y escalar su operación.",
+  discoverLabel: "Descubrí cómo",
+  discoverHref: "/#evaluacion",
+  mobileQuoteLine1: "No se trata de sumar herramientas.",
+  mobileQuoteLine2: "Se trata de hacer que el negocio avance.",
   steps: [
     {
-      id: "diagnosis",
-      number: "01.",
-      title: "Diagnóstico comercial",
-      description:
-        "Relevamiento de facturación, márgenes, embudo de conversión, costos de adquisición, tasa de recompra, canales activos y desempeño del equipo.",
-      deliverable: "Mapa claro de cuellos de botella y pérdidas de margen.",
+      id: "attract",
+      number: "01",
+      title: "Atraer mejores clientes",
+      mobileLine1: "Atraer",
+      mobileLine2: "mejores clientes",
+      description: "Adquisición rentable y generación de demanda.",
+      icon: "users",
     },
     {
-      id: "opportunities",
-      number: "02.",
-      title: "Identificación de oportunidades",
-      description:
-        "Priorización de palancas de impacto rápido y estructural según retorno esperado, recursos disponibles y madurez operativa de la empresa.",
-      deliverable: "Hoja de ruta ejecutiva con objetivos e indicadores.",
+      id: "convert",
+      number: "02",
+      title: "Convertir más ventas",
+      mobileLine1: "Convertir",
+      mobileLine2: "más ventas",
+      description: "Optimización del funnel y cierre comercial.",
+      icon: "chart",
     },
     {
-      id: "implementation",
-      number: "03.",
-      title: "Implementación operativa",
-      description:
-        "Ejecución coordinada sobre adquisición, CRM, procesos de venta, ciclos de retención, ecommerce/marketplaces y entrenamiento de equipos.",
-      deliverable: "Procesos, canales y tableros funcionando en operación.",
+      id: "channels",
+      number: "03",
+      title: "Vender en más canales",
+      mobileLine1: "Vender en",
+      mobileLine2: "más canales",
+      description: "Ecommerce, Mercado Libre y omnicanalidad.",
+      icon: "cart",
     },
     {
-      id: "optimization",
-      number: "04.",
-      title: "Optimización continua",
-      description:
-        "Seguimiento periódico de conversión, CAC, LTV y facturación por canal para corregir desvíos, sostener rentabilidad y escalar con control.",
-      deliverable: "Operación previsible y escalable para dirección.",
+      id: "retain",
+      number: "04",
+      title: "Lograr que vuelvan",
+      mobileLine1: "Lograr que",
+      mobileLine2: "vuelvan",
+      description: "Retención, fidelización y recompra.",
+      icon: "heart",
+    },
+    {
+      id: "operations",
+      number: "05",
+      title: "Ordenar equipos y procesos",
+      mobileLine1: "Ordenar equipos",
+      mobileLine2: "y procesos",
+      description: "Dirección comercial, CRM y productividad.",
+      icon: "team",
+    },
+    {
+      id: "expand",
+      number: "06",
+      title: "Expandir el negocio",
+      mobileLine1: "Expandir",
+      mobileLine2: "el negocio",
+      description: "Nuevos mercados y oportunidades de facturación.",
+      icon: "rocket",
     },
   ] satisfies MethodologyStepItem[],
-  techStack: {
-    kicker: "Capacidad técnica aplicada al negocio",
-    title: "Tecnologías e infraestructura para analizar, automatizar y escalar",
+  realities: {
+    humanLimitation: {
+      kicker: "UNA REALIDAD INCÓMODA DEL CRECIMIENTO",
+      title:
+        "Tu empresa puede tener un problema que ningún software va a resolver.",
+      body:
+        "Podés incorporar un CRM, invertir más en publicidad y automatizar procesos. Pero si las decisiones se postergan, nadie se hace cargo de los resultados y los procesos dependen de una sola persona, la operación sigue encontrando su propio techo.",
+      highlight: "Más que con tecnologías, trabajo con las limitaciones humanas.",
+      closing:
+        "La tecnología amplifica lo que una organización es capaz de hacer. También amplifica sus desórdenes.",
+      ctaLabel: "Revisemos qué está frenando tu crecimiento",
+      ctaHref: "/#evaluacion",
+    } satisfies EditorialRealityBlock,
+    familyBusiness: {
+      kicker: "EL DESAFÍO DE PROFESIONALIZAR UNA EMPRESA",
+      title:
+        "Una empresa familiar puede facturar como una gran compañía y seguir funcionando como un negocio pequeño.",
+      body:
+        "Cuando todos hacen de todo, la responsabilidad se diluye y el dueño termina siendo indispensable para que todo funcione. Profesionalizar es definir roles, procesos y líderes capaces de sostener el crecimiento.",
+      highlight:
+        "No hace falta perder la esencia familiar para convertirse en una empresa profesional.",
+      closing:
+        "El objetivo no es sacar a los dueños del negocio. Es permitirles dejar de ser indispensables para cada pequeña decisión.",
+      ctaLabel: "Profesionalizar mi operación",
+      ctaHref: "/#evaluacion",
+    } satisfies EditorialRealityBlock,
+  },
+  process: {
+    kicker: "DEL DIAGNÓSTICO A LA EJECUCIÓN",
+    title: "Primero entendemos qué está pasando. Después decidimos qué cambiar.",
     subtitle:
-      "Mis pilares técnicos y comerciales de base para cruzar datos, escalar canales de venta y maximizar la rentabilidad de todo el ciclo comercial.",
+      "No llego con una receta prearmada ni con una lista de herramientas. Cada operación tiene una historia, una estructura y problemas particulares.",
+    outcomeLabel: "Resultado",
+    phases: [
+      {
+        number: "01",
+        title: "Escuchar y diagnosticar",
+        description:
+          "Entender cómo funciona realmente el negocio, quién toma las decisiones y dónde aparecen las principales limitaciones.",
+        outcome: "Visión clara de la situación actual.",
+      },
+      {
+        number: "02",
+        title: "Cuestionar y priorizar",
+        description:
+          "Identificar qué procesos dejaron de funcionar, qué responsabilidades son difusas y qué oportunidades quedan sin aprovechar.",
+        outcome: "Prioridades concretas de mejora.",
+      },
+      {
+        number: "03",
+        title: "Diseñar e implementar",
+        description:
+          "Intervenir procesos, canales, indicadores, equipos y herramientas para transformar decisiones en acciones.",
+        outcome: "Operación ordenada y lista para crecer.",
+      },
+      {
+        number: "04",
+        title: "Medir y evolucionar",
+        description:
+          "Evaluar resultados, detectar nuevos obstáculos y ajustar la estrategia según lo que sucede en la realidad.",
+        outcome: "Crecimiento con mayor control y ejecución.",
+      },
+    ] satisfies DiagnosticPhaseItem[],
+  },
+  techStack: {
+    kicker: "DATOS, TECNOLOGÍA E INFRAESTRUCTURA",
+    title:
+      "Las herramientas no dirigen empresas. Las personas que saben utilizarlas, sí.",
+    subtitle:
+      "Trabajo con tecnología para darle visibilidad al negocio, reducir fricciones y mejorar la capacidad de ejecución.",
     categories: [
       {
         id: "analytics",
-        category: "Inteligencia de Negocio & Datos",
-        role: "Uso de bases de datos, diseño de KPIs y cruce de variables operativas para detectar oportunidades ocultas y crear nuevas estrategias comerciales.",
+        category: "Inteligencia de negocio",
+        role: "Entender qué está pasando realmente detrás de los números mediante bases de datos, KPIs y cruce de variables operativas.",
         tools: ["Bases de Datos", "KPIs", "Cruce de Datos"],
       },
       {
         id: "ecommerce",
-        category: "Mercado Libre · Escala Comercial",
-        role: "Desarrollo y aceleración integral del canal desde el inicio hasta superar los +100 millones en facturación.",
-        tools: ["Mercado Libre", "De 0 a +100M", "Rentabilidad de Catálogo"],
+        category: "Ecommerce y Mercado Libre",
+        role: "Construir canales digitales que vendan y sean rentables, escalando operaciones desde cero hasta superar +100M.",
+        tools: ["Mercado Libre", "De 0 a +100M", "Ecommerce"],
       },
       {
         id: "advertising",
-        category: "Meta Ads & Mercado Ads",
-        role: "Especialista en publicidad de performance en Meta Ads y Mercado Ads orientada a captación rentable y retorno medible.",
-        tools: ["Meta Ads", "Mercado Ads", "Performance & ROAS"],
+        category: "Adquisición y performance",
+        role: "Invertir mejor en Meta Ads, Mercado Ads y canales pagos para atraer clientes calificados y generar oportunidades.",
+        tools: ["Meta Ads", "Mercado Ads", "Performance"],
       },
       {
         id: "retention",
-        category: "Retención, Recompra & Ciclo Completo",
-        role: "Especialista en productos recurrentes y lectura integral del ciclo comercial para extraer la máxima rentabilidad de cada cliente.",
-        tools: ["Recompra Recurrente", "Ciclo Completo", "Máxima Rentabilidad"],
+        category: "Automatización, IA y retención",
+        role: "Eliminar tareas repetitivas, activar ciclos de recompra y liberar tiempo del equipo para decisiones de mayor valor.",
+        tools: ["Automatización & IA", "Recompra", "LTV"],
       },
       {
         id: "funnel",
-        category: "Sales Funnel Specialist",
-        role: "Arquitectura, diagnóstico y optimización del embudo comercial de punta a punta: captación, conversión, cierre y recurrencia.",
-        tools: ["Embudo Completo", "Sales Funnel", "Conversión End-to-End"],
+        category: "CRM y procesos comerciales",
+        role: "Ordenar el seguimiento de punta a punta, la gestión de oportunidades en el embudo y la responsabilidad de los equipos.",
+        tools: ["CRM & Odoo", "Sales Funnel", "Procesos"],
       },
       {
         id: "mindset",
-        category: "Más que con tecnologías, trabajo con las limitaciones humanas.",
-        role: "Las herramientas ordenan y aceleran, pero ningún software corrige la falta de decisión, proceso o liderazgo. Cuando un negocio se estanca, el techo rara vez es técnico: está en cómo decide y ejecuta.",
+        category:
+          "La herramienta correcta hace una diferencia enorme. Pero primero hay que saber qué problema estamos resolviendo.",
+        role: "Antes de incorporar tecnología, definimos qué decisiones, procesos y responsables van a hacer que esa herramienta genere rentabilidad.",
         tools: ["Evaluar mi operación →"],
         isChallengeCard: true,
       },
@@ -540,19 +668,19 @@ export const METHODOLOGY_CONTENT = {
 } as const;
 
 export const EXPANSION_CONTENT = {
-  kicker: "Expansión internacional",
-  headlinePrefix: "Experiencia abriendo y gestionando",
-  headlineItalic: "+15 mercados",
-  headlineSuffix: "internacionales",
+  kicker: "EXPERIENCIA MULTIMERCADO",
+  headlinePrefix: "Lo que funciona en un mercado no necesariamente",
+  headlineItalic: "funciona",
+  headlineSuffix: "en otro.",
   subtitle:
-    "Escalar fuera del mercado local exige adaptar propuesta comercial, canales de adquisición, medios de cobro, precios y ejecución de equipos a la realidad de cada plaza.",
+    "Expandirse no es simplemente vender en otro país. Es entender cómo compra la gente, qué valora, cómo paga y qué necesita la operación para responder en más de 15 mercados.",
   backdropImage: "/images/pricing-meadow.jpg",
   backdropAlt: "Horizonte despejado representando alcance comercial internacional",
   mapCard: {
     badge: "Alcance operativo internacional",
     statValue: "+15",
     statLabel: "mercados internacionales operados",
-    corridorsLabel: "América Latina, Norteamérica y Europa",
+    corridorsLabel: "LATAM · Norteamérica · Europa",
     regions: [
       { name: "LATAM", detail: "Desarrollo comercial, ecommerce y equipos." },
       { name: "Norteamérica", detail: "Adquisición, ventas y marketplaces." },
@@ -566,127 +694,159 @@ export const EXPANSION_CONTENT = {
     {
       id: "market-entry",
       number: "01",
-      title: "Apertura y validación comercial",
+      title: "Estrategia de entrada",
       description:
-        "Análisis de demanda, estructura competitiva, adecuación de precios, unit economics y selección de canales de entrada con riesgo controlado.",
+        "Validación de demanda, estructura de precios, rentabilidad unitaria y canales adecuados antes de comprometer recursos.",
     },
     {
       id: "local-ops",
       number: "02",
-      title: "Despliegue de canales y equipos",
+      title: "Adaptación comercial",
       description:
-        "Puesta en marcha de adquisición local, ecommerce o marketplaces regionales y formación de equipos comerciales adaptados a la idiosincrasia de compra.",
+        "Adecuación de propuesta, medios de pago, confianza y procesos de venta a la forma real en que decide cada país.",
     },
     {
       id: "regional-governance",
       number: "03",
-      title: "Gestión multi-mercado y KPIs",
+      title: "Capacidad de ejecución",
       description:
-        "Consolidación de indicadores de conversión, CAC, LTV y rentabilidad por país para dirigir el crecimiento desde una visión ejecutiva unificada.",
+        "Despliegue de equipos, canales e indicadores claros para sostener la expansión regional sin perder control operativo.",
     },
   ] satisfies ExpansionPillar[],
   cta: {
-    label: "Evaluar oportunidades de crecimiento",
+    label: "Evaluar oportunidades de expansión",
     href: "/#evaluacion",
   },
 } as const;
 
 export const CASES_CONTENT = {
-  kicker: "Casos y experiencia aplicada",
-  headlinePrefix: "Áreas de ejecución y",
-  headlineItalic: "resultados",
-  headlineSuffix: "en operaciones reales",
+  kicker: "PROBLEMAS REALES. INTERVENCIONES CONCRETAS.",
+  headlinePrefix:
+    "No hay dos operaciones iguales. Tampoco debería haber dos",
+  headlineItalic: "diagnósticos",
+  headlineSuffix: "iguales.",
   subtitle:
-    "Frentes comerciales intervenidos en ecommerce, Mercado Libre, adquisición, formación de closers y expansión regional. Estructura preparada para detallar indicadores auditables de cada proyecto.",
-  filterAllLabel: "Todos los frentes",
+    "Cada caso se analiza desde qué estaba ocurriendo en la operación, qué decisiones o estructuras se intervinieron y qué cambió en el negocio.",
+  filterAllLabel: "Todas las categorías",
   items: [
     {
       id: "case-meli-ecommerce",
       slug: "optimizacion-omnicanal-ecommerce-y-mercado-libre",
-      area: "Ecommerce & Mercado Libre",
-      tag: "Omnicanalidad · Ecommerce & Mercado Libre",
-      title: "Profesionalización comercial en Ecommerce y Mercado Libre",
+      area: "Ecommerce y omnicanalidad",
+      tag: "Ecommerce y omnicanalidad",
+      title: "Integración de tiendas físicas, canales digitales y Mercado Libre",
       context:
-        "Operaciones de retail y venta online con catálogo activo pero márgenes presionados, desconexión de stock/precios y baja conversión por publicación.",
+        "Canales operando por separado, potencial digital sin explotar y ventas aisladas sin continuidad hacia la recompra.",
       intervention:
-        "Ordenamiento de arquitectura de catálogo, estrategia de precios y margen, mejora de conversión en fichas, integración con tienda propia y pauta de adquisición.",
-      evidenceNote: "Experiencia aplicada en Retail y Ecommerce · Espacio listo para métricas específicas de cliente",
-      verifiedHighlight: "Estrategia comercial multicanal y optimización de conversión",
+        "Apertura y desarrollo de Mercado Libre desde cero, coordinación comercial con +17 sucursales y sistema unificado de reposición.",
+      evidenceNote: "Lo Que Mastica Tu Mascota · Retail & Omnicanalidad",
+      verifiedHighlight:
+        "De $700M a $1.000M en 3 meses y $50M en Mercado Libre en 40 días.",
     },
     {
       id: "case-sales-teams",
       slug: "desarrollo-y-performance-de-equipos-comerciales",
-      area: "Equipos & Conversión",
-      tag: "Ventas Consultivas · Inside Sales & Closers",
-      title: "Estructuración de procesos y entrenamiento de equipos de cierre",
+      area: "Equipos y conversión",
+      tag: "Equipos y conversión",
+      title: "Estructura de liderazgo, procesos de cierre y conversión comercial",
       context:
-        "Empresas con alto volumen de leads en EdTech y B2C/B2B donde la tasa de cierre dependía de vendedores individuales sin proceso estandarizado.",
+        "Volumen de oportunidades cuyo cierre dependía de esfuerzos individuales sin proceso homogéneo ni mandos medios consolidados.",
       intervention:
-        "Diseño de playbooks comerciales, auditoría de embudo en CRM, entrenamiento intensivo en objeciones/cierre y sesiones continuas de coaching por indicadores.",
-      evidenceNote: "Respaldado por trayectoria directa verificable",
-      verifiedHighlight: "+1.000 vendedores y closers capacitados · +2.000 sesiones de coaching",
+        "Formación de líderes y vendedores, rediseño de onboarding, disciplina de seguimiento comercial y +1.000 sesiones de coaching.",
+      evidenceNote: "Kodland · Operaciones en +10 mercados",
+      verifiedHighlight:
+        "+USD 45K de revenue mensual en el segundo mes y +30 personas lideradas.",
     },
     {
-      id: "case-acquisition-expansion",
+      id: "case-retention-profit",
       slug: "adquisicion-rentable-recompra-y-apertura-de-mercados",
-      area: "Adquisición & Expansión",
-      tag: "Revenue Growth · Adquisición, LTV y Mercados",
-      title: "Escalamiento de adquisición, ciclos de recompra y apertura regional",
+      area: "Retención y rentabilidad",
+      tag: "Retención y rentabilidad",
+      title: "Rediseño del ciclo de retención, indicadores y eficiencia operativa",
       context:
-        "Operaciones buscando superar mesetas de facturación, diversificar mercados y aumentar el valor de vida del cliente (LTV) sin disparar el CAC.",
+        "Fricción operativa, procesos manuales y métricas desalineadas que limitaban la renovación y el valor de vida del cliente.",
       intervention:
-        "Integración de campañas de captación (Meta/Google Ads), flujos de retención y reactivación de cartera, y despliegue comercial en nuevos países.",
-      evidenceNote: "Respaldado por trayectoria directa verificable",
-      verifiedHighlight: "+15 mercados internacionales · +3M USD en facturación generada",
+        "Reestructuración de KPIs del área, simplificación del proceso operativo e incorporación de automatizaciones e IA sobre el ciclo.",
+      evidenceNote: "Algonova · Retención y Operaciones",
+      verifiedHighlight:
+        "Duplicación (2x) de la facturación del área de retención con mayor eficiencia.",
+    },
+    {
+      id: "case-acquisition-growth",
+      slug: "adquisicion-rentable-recompra-y-apertura-de-mercados",
+      area: "Adquisición y crecimiento",
+      tag: "Adquisición y crecimiento",
+      title: "Generación de demanda rentable conectada al cierre y la recompra",
+      context:
+        "Inversión comercial creciente que atraía volumen pero perdía rentabilidad por fugas en el embudo y falta de seguimiento.",
+      intervention:
+        "Alineación entre adquisición de performance, calificación comercial, conversión en el funnel y reactivación de cartera.",
+      evidenceNote: "Operaciones B2C & B2B · Trayectoria verificable",
+      verifiedHighlight:
+        "+USD 3M en facturación generada con control sobre CAC y margen.",
+    },
+    {
+      id: "case-market-expansion",
+      slug: "optimizacion-omnicanal-ecommerce-y-mercado-libre",
+      area: "Expansión comercial",
+      tag: "Expansión comercial",
+      title: "Apertura de nuevos países y ordenamiento de estructura B2B",
+      context:
+        "Necesidad de escalar hacia nuevas plazas internacionales sin una arquitectura comercial B2B ni equipo base consolidado.",
+      intervention:
+        "Reordenamiento de la estructura comercial B2B, definición de procesos regionales y reclutamiento directo del core team.",
+      evidenceNote: "Rocket Tech School · Expansión Internacional",
+      verifiedHighlight:
+        "Apertura comercial en 7 países y equipo regional en operación.",
     },
   ] satisfies CaseExperienceItem[],
 } as const;
 
 export const SOCIAL_PROOF_CONTENT = {
-  kicker: "Proof social y validación",
-  headlinePrefix: "Recomendaciones de LinkedIn y",
-  headlineItalic: "respaldo",
-  headlineSuffix: "profesional",
+  kicker: "RESPALDO PROFESIONAL",
+  headlinePrefix: "Validación construida en",
+  headlineItalic: "operaciones",
+  headlineSuffix: "y equipos reales.",
   subtitle:
-    "Componentes preparados para integrar recomendaciones reales verificables en LinkedIn de directivos, clientes y equipos liderados — sin testimonios ficticios.",
+    "Componentes preparados para integrar recomendaciones reales verificables en LinkedIn de fundadores, directores y equipos comerciales.",
   items: [
     {
       id: "sp-ceo",
       badge: "LinkedIn · Dirección General",
-      profileType: "Founders & CEOs (Empresas USD 100K+)",
-      focusArea: "Estrategia Comercial & Escalamiento de Facturación",
+      profileType: "Founders & CEOs (Empresas en operación)",
+      focusArea: "Ordenamiento Comercial & Crecimiento de Facturación",
       summary:
-        "Espacio reservado para recomendación verificable en LinkedIn sobre diagnóstico de negocio, ordenamiento comercial y crecimiento de ingresos.",
+        "Espacio reservado para recomendación verificable en LinkedIn sobre diagnóstico operativo, toma de decisiones y crecimiento rentable.",
       statusLabel: "Validación verificable · Pendiente de vinculación directa",
       isPlaceholder: true,
     },
     {
       id: "sp-commercial",
-      badge: "LinkedIn · Operaciones Comerciales",
-      profileType: "Directores Comerciales & Líderes de Ventas",
-      focusArea: "Conversión, CRM & Performance de Equipos",
+      badge: "LinkedIn · Dirección Comercial",
+      profileType: "Directores Comerciales & Líderes de Equipos",
+      focusArea: "Conversión, Procesos & Desarrollo de Vendedores",
       summary:
-        "Espacio reservado para testimonio real sobre estructuración de embudos, mejora de tasa de cierre y formación de equipos (+1.000 vendedores capacitados).",
+        "Espacio reservado para testimonio real sobre estructuración de equipos, mejora de conversión y entrenamiento (+1.000 vendedores capacitados).",
       statusLabel: "Validación verificable · Pendiente de vinculación directa",
       isPlaceholder: true,
     },
     {
       id: "sp-ecommerce",
       badge: "LinkedIn · Ecommerce & Retail",
-      profileType: "Gerentes de Ecommerce & Omnicanalidad",
-      focusArea: "Mercado Libre, Tienda Propia & Retención (LTV)",
+      profileType: "Responsables de Ecommerce & Omnicanalidad",
+      focusArea: "Mercado Libre, Canales Físicos & Recompra",
       summary:
-        "Espacio reservado para validación profesional sobre integración de canales online/offline, rentabilidad de catálogo y ciclos de recompra.",
+        "Espacio reservado para validación profesional sobre integración omnicanal, rentabilidad comercial y recurrencia de clientes.",
       statusLabel: "Validación verificable · Pendiente de vinculación directa",
       isPlaceholder: true,
     },
     {
       id: "sp-expansion",
-      badge: "LinkedIn · Expansión Regional",
+      badge: "LinkedIn · Expansión Internacional",
       profileType: "COOs & Directores de Operaciones",
-      focusArea: "Apertura de Mercados Internacionales (+15 países)",
+      focusArea: "Apertura de Mercados (+15 países)",
       summary:
-        "Espacio reservado para referencia directa sobre apertura comercial, adaptación de procesos y escalabilidad operativa en nuevos mercados.",
+        "Espacio reservado para referencia directa sobre adaptación comercial, profesionalización de estructuras y apertura de nuevos mercados.",
       statusLabel: "Validación verificable · Pendiente de vinculación directa",
       isPlaceholder: true,
     },
@@ -694,109 +854,122 @@ export const SOCIAL_PROOF_CONTENT = {
 } as const;
 
 export const ABOUT_RONAN_CONTENT = {
-  kicker: "Sobre Ronan Lavorato",
-  headlinePrefix: "Estrategia comercial, datos, tecnología y",
-  headlineItalic: "ejecución",
-  headlineSuffix: "directa",
+  kicker: "SOBRE RONAN LAVORATO",
+  headlinePrefix:
+    "Me interesa entender por qué un negocio no consigue hacer",
+  headlineItalic: "lo que podría.",
+  headlineSuffix: "",
   portraitImage: "/images/about-portrait.jpg",
-  portraitAlt:
-    "Ronan Lavorato — Revenue Growth & Commercial Strategy",
+  portraitAlt: "Ronan Lavorato — Revenue Growth & Commercial Strategy",
   leadParagraph:
-    "Soy especialista en Dirección Comercial y Revenue Growth. Trabajo junto a founders, CEOs y directores comerciales de empresas en operación para destrabar cuellos de botella, profesionalizar su estructura de ventas y escalar su facturación con rentabilidad.",
+    "Mi trabajo combina dirección comercial, Revenue Growth, tecnología y psicología del consumidor. A lo largo de mi experiencia participé en la construcción de equipos, apertura de mercados, desarrollo de canales digitales y optimización de operaciones comerciales.",
   secondParagraph:
-    "A diferencia de una agencia enfocada únicamente en pauta o de una consultoría tradicional que entrega presentaciones sin involucrarse en el terreno, intervengo sobre el sistema comercial completo: adquisición, conversión, retención, omnicanalidad y liderazgo de equipos en más de 15 mercados.",
+    "Hay algo que se repite en prácticamente todos los negocios: los resultados no dependen únicamente de la estrategia, sino de las personas que tienen que llevarla adelante. No trabajo desde recetas universales, sino desde cómo se decide, cómo se ejecuta y qué problemas persisten en cada operación.",
+  closingConviction:
+    "Mi objetivo no es que una empresa dependa de mí para funcionar mejor. Es ayudarla a construir la capacidad de hacerlo por sí misma.",
   pillars: [
     {
       number: "01.",
-      title: "Dirección comercial orientada a P&L",
+      title: "Dirección y criterio de negocio",
       description:
-        "Cada decisión sobre canales, precios, pauta o equipo se evalúa por su impacto real en facturación neta, margen de contribución, CAC y LTV.",
+        "Lectura integral de facturación, margen, canales y estructura para intervenir donde realmente cambia el resultado.",
     },
     {
       number: "02.",
-      title: "Psicología del consumidor aplicada",
+      title: "Psicología y decisión humana",
       description:
-        "Comprensión profunda de los disparadores de decisión, objeciones y hábitos de recompra para elevar la conversión tanto en venta asistida como en ecommerce.",
+        "Comprensión de cómo compran los clientes y qué comportamientos internos frenan o aceleran a los equipos.",
     },
     {
       number: "03.",
-      title: "Datos, tecnología e IA para ejecutar",
+      title: "Datos y tecnología con propósito",
       description:
-        "Uso práctico de BI, CRM, automatizaciones e inteligencia artificial para dar visibilidad en tiempo real a dirección y velocidad operativa a los equipos.",
+        "Uso de indicadores, CRM, automatización e IA para dar claridad y velocidad, nunca para complejizar lo simple.",
     },
     {
       number: "04.",
-      title: "Capacidad comprobada formando equipos",
+      title: "Capacidad instalada en el equipo",
       description:
-        "Más de 1.000 vendedores y closers capacitados y más de 2.000 sesiones de coaching comercial aplicadas a resultados concretos de cierre.",
+        "Más de 1.000 vendedores capacitados y estructuras diseñadas para funcionar sin depender de una sola persona.",
     },
   ],
 } as const;
 
 export const FINAL_CTA_CONTENT = {
-  kicker: "Evaluación estratégica B2B",
-  headlinePrefix: "Evaluá las oportunidades de",
-  headlineItalic: "crecimiento",
-  headlineSuffix: "de tu operación comercial",
+  kicker: "EL PRÓXIMO PASO",
+  headlinePrefix:
+    "Quizás tu negocio no necesita hacer más. Necesita entender qué está",
+  headlineItalic: "haciendo mal.",
+  headlineSuffix: "",
   subtitle:
-    "Orientado a empresas en marcha (referencia de facturación USD 100.000+ anual o en escalamiento activo) que buscan aumentar facturación, mejorar rentabilidad comercial y ordenar su estructura para escalar.",
+    "Si tu empresa ya está en marcha, tiene clientes, genera facturación y quiere crecer, podemos empezar por entender qué está limitando ese crecimiento. No necesitás tener todos los problemas identificados: parte del trabajo consiste justamente en encontrarlos.",
   backdropImage: "/images/pricing-meadow.jpg",
   backdropAlt: "Paisaje despejado en el cierre estratégico de evaluación comercial",
+  forWhomHeading: "En una primera evaluación vamos a revisar",
   qualificationBullets: [
-    "Diagnóstico inicial sobre adquisición, conversión, recompra y canales actuales.",
-    "Identificación de principales fugas de margen y cuellos de botella operativos.",
-    "Definición clara de viabilidad, prioridades y modelo de intervención.",
+    "Cómo se generan y convierten las oportunidades comerciales.",
+    "Qué tan dependiente es la operación de sus dueños y personas clave.",
+    "Dónde existen problemas de responsabilidad, procesos y ejecución.",
+    "Qué oportunidades de rentabilidad y crecimiento están desaprovechadas.",
+    "Qué cambios tienen mayor potencial de impacto.",
   ],
+  referenceNote:
+    "No te voy a prometer que todo está bien ni decirte lo que querés escuchar. Vamos a trabajar sobre lo que realmente está pasando.",
+  microcopy:
+    "Para empresas en operación que están dispuestas a revisar su estructura y trabajar sobre sus oportunidades de mejora.",
 } as const;
 
 export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     id: "diagnostic",
-    name: "Auditoría & Hoja de Ruta de Revenue",
-    kicker: "Diagnóstico Ejecutivo",
-    audience: "Empresas que necesitan claridad inmediata sobre fugas comerciales y prioridades.",
+    name: "Diagnóstico & Prioridades Comerciales",
+    kicker: "Evaluación Inicial",
+    audience:
+      "Empresas en operación que necesitan entender con precisión dónde se frena su crecimiento.",
     description:
-      "Evaluación integral del embudo, canales, métricas de adquisición, conversión, recompra y estructura del equipo comercial.",
+      "Revisión profunda de decisiones, procesos, embudo comercial, canales activos y dependencia operativa para definir qué cambiar primero.",
     deliverables: [
-      "Auditoría de adquisición, CAC, conversión y LTV",
-      "Revisión de CRM, procesos de cierre y canales (Ecommerce / MeLi / B2B)",
-      "Mapa priorizado de oportunidades de facturación y margen",
-      "Plan de acción ejecutivo con KPIs y quick wins",
+      "Diagnóstico de adquisición, conversión, retención y canales",
+      "Mapa de cuellos de botella humanos, operativos y comerciales",
+      "Priorización concreta de oportunidades de rentabilidad",
+      "Hoja de ruta ejecutiva con responsables e indicadores",
     ],
-    ctaLabel: "Solicitar una evaluación estratégica",
+    ctaLabel: "Quiero evaluar mi negocio",
     ctaHref: "/contact?plan=diagnostic",
   },
   {
     id: "growth-direction",
     name: "Dirección Comercial & Revenue Growth",
     kicker: "Intervención Integral",
-    audience: "Empresas en operación (USD 100K+) listas para escalar ingresos y profesionalizar equipos.",
+    audience:
+      "Empresas en marcha listas para ordenar su estructura comercial y convertir oportunidades en rentabilidad.",
     description:
-      "Acompañamiento ejecutivo e implementación directa sobre adquisición, conversión, retención, omnicanalidad y liderazgo comercial.",
+      "Acompañamiento directo en la implementación sobre equipos, procesos, adquisición, conversión, recompra y operación omnicanal.",
     highlighted: true,
     deliverables: [
-      "Diseño y ejecución de estrategia de adquisición y conversión",
-      "Implementación de sistemas de retención, fidelización y recompra",
-      "Coordinación omnicanal (Ecommerce, Mercado Libre, Retail, Inside Sales)",
-      "Entrenamiento de vendedores/closers y tableros de KPIs en vivo",
+      "Profesionalización de procesos, roles y responsabilidades",
+      "Ejecución sobre adquisición, conversión y ciclos de recompra",
+      "Integración omnicanal (Ecommerce, Mercado Libre, Retail, Ventas)",
+      "Formación de líderes/vendedores y seguimiento por KPIs reales",
     ],
-    ctaLabel: "Evaluar oportunidades de crecimiento",
+    ctaLabel: "Evaluar mi operación",
     ctaHref: "/contact?plan=growth-direction",
   },
   {
     id: "market-expansion",
-    name: "Estructuración & Expansión de Mercados",
-    kicker: "Escala Regional",
-    audience: "Compañías consolidadas que proyectan abrir nuevas plazas o escalar unidades comerciales.",
+    name: "Profesionalización & Expansión de Mercados",
+    kicker: "Escala y Nuevas Plazas",
+    audience:
+      "Compañías familiares o en expansión que necesitan crecer sin que todo dependa de sus dueños.",
     description:
-      "Desarrollo de arquitectura comercial replicable, apertura de nuevos países y formación de líderes comerciales.",
+      "Diseño de estructuras comerciales autónomas, desarrollo de mandos medios y apertura ordenada de nuevos mercados.",
     deliverables: [
-      "Validación comercial y estrategia de entrada a nuevos mercados",
-      "Estructuración de operaciones, procesos y playbooks comerciales",
-      "Desarrollo de mandos medios, closers y cultura de performance",
-      "Gobierno unificado de métricas e infraestructura comercial",
+      "Reducción de dependencia operativa de dueños y fundadores",
+      "Validación y estrategia de entrada a nuevos mercados",
+      "Estructuración de equipos comerciales y gobierno de indicadores",
+      "Adaptación de canales, propuesta y procesos por plaza",
     ],
-    ctaLabel: "Analizar mi operación comercial",
+    ctaLabel: "Profesionalizar mi operación",
     ctaHref: "/contact?plan=market-expansion",
   },
 ];
@@ -806,7 +979,7 @@ export const PRICING_CONTENT = {
   headlinePrefix: "Formatos de trabajo adaptados a tu",
   headlineItalic: "operación",
   subtitle:
-    "El alcance se define tras una evaluación estratégica según la madurez operativa, canales activos y objetivos de facturación de cada empresa.",
+    "El alcance se define luego de entender qué está pasando hoy en tu negocio, su estructura actual y dónde está el mayor potencial de impacto.",
   backdropImage: "/images/pricing-meadow.jpg",
   backdropAlt: "Modelos de trabajo de Ronan Lavorato",
   annualDiscountPercent: 20,
@@ -844,59 +1017,69 @@ export const PRICING_CONTENT = {
 
 export const PRICING_FAQS: FaqItem[] = [
   {
-    question: "¿Con qué perfil de empresas trabajás?",
+    question: "¿Con qué tipo de empresas trabajás?",
     answer:
-      "Trabajo principalmente con founders, CEOs, COOs y directores comerciales de empresas con operación en marcha (referencia de facturación desde USD 100.000) en ecommerce, retail, EdTech, B2C y operaciones B2B que buscan escalar ingresos y rentabilidad.",
+      "Trabajo con empresas en marcha —founders, CEOs, dueños de empresas familiares y directores comerciales— que ya tienen clientes y facturación (referencia USD 100K+) y necesitan ordenar su operación comercial para dar el próximo salto sin perder el control.",
   },
   {
-    question: "¿En qué se diferencia tu intervención de una agencia de marketing o consultor tradicional?",
+    question: "¿Por qué decís que trabajás más con limitaciones humanas que con tecnologías?",
     answer:
-      "Una agencia suele limitarse a gestionar pauta o tráfico sin intervenir en qué ocurre con los leads, el cierre, el margen o la recompra. Un consultor tradicional entrega diagnósticos estáticos. Mi trabajo integra estrategia comercial, datos, tecnología, psicología del consumidor e implementación directa con el equipo.",
+      "Porque sumar un CRM, pauta o automatizaciones sobre una estructura donde las decisiones se postergan y nadie es dueño de los resultados solo amplifica el desorden. Primero ordenamos criterio, responsabilidades y procesos; después usamos la tecnología para escalar.",
   },
   {
-    question: "¿Cómo funciona la primera evaluación estratégica?",
+    question: "¿Qué necesito tener preparado antes de solicitar una evaluación?",
     answer:
-      "A partir de la información enviada en el formulario de calificación, reviso el contexto de facturación, canales activos y desafío principal para tener una conversación ejecutiva enfocada en detectar cuellos de botella y evaluar si existe potencial real de impacto.",
+      "No necesitás tener todos los problemas diagnosticados. Al completar los datos básicos de tu operación y qué sentís que hoy frena a tu empresa, revisamos juntos dónde están las verdaderas fugas y qué cambios tienen mayor impacto.",
   },
   {
-    question: "¿Intervenís tanto en canales digitales (Ecommerce / Mercado Libre) como en equipos comerciales?",
+    question: "¿Trabajás tanto sobre equipos comerciales como sobre canales digitales?",
     answer:
-      "Sí. Uno de los mayores diferenciales es conectar la captación digital, el ecommerce y Mercado Libre con los procesos de venta asistida, CRM, closers y estrategias de retención/LTV bajo una misma dirección comercial.",
+      "Sí. Intervengo sobre el sistema completo: desde adquisición, ecommerce y Mercado Libre hasta equipos de ventas, retención, profesionalización de roles y apertura de nuevos mercados.",
   },
 ];
 
 export const FOOTER_CONTENT = {
-  newsletterTitle: "Recibí análisis ejecutivos sobre Revenue Growth y estrategia comercial",
+  manifesto: {
+    headlinePrefix:
+      "Crecer también significa aceptar que algunas cosas tienen que",
+    headlineItalic: "cambiar.",
+    body:
+      "No todo lo que te trajo hasta acá te va a llevar al próximo nivel. A veces, el mayor avance no está en sumar algo nuevo, sino en animarse a revisar lo que siempre se hizo de la misma manera.",
+    signature: "Growth Sepia — Revenue Growth & Commercial Strategy.",
+    tagline: "Menos supuestos. Mejores decisiones. Crecimiento real.",
+  },
+  newsletterTitle:
+    "Recibí reflexiones ejecutivas sobre dirección comercial, decisiones y crecimiento real",
   newsletterPlaceholder: "Tu email corporativo",
   newsletterButton: "Suscribirme",
   columns: [
     {
       heading: "Áreas de Intervención",
       links: [
-        { label: "Revenue Growth & Acquisition", href: "/#servicios" },
-        { label: "Conversion & Sales Performance", href: "/#servicios" },
-        { label: "Retention, Loyalty & Repurchase", href: "/#servicios" },
-        { label: "Omnichannel & Ecommerce", href: "/#servicios" },
-        { label: "Market Expansion", href: "/#expansion" },
+        { label: "01. Adquisición", href: "/#servicios" },
+        { label: "02. Conversión", href: "/#servicios" },
+        { label: "03. Retención", href: "/#servicios" },
+        { label: "04. Omnicanalidad", href: "/#servicios" },
+        { label: "05. Dirección y expansión", href: "/#servicios" },
       ],
     },
     {
-      heading: "Navegación",
+      heading: "Recorrido",
       links: [
         { label: "Indicadores", href: "/#metricas" },
-        { label: "Metodología y Stack", href: "/#metodologia" },
-        { label: "Casos y Experiencia", href: "/#casos" },
+        { label: "Cómo trabajo", href: "/#metodologia" },
+        { label: "Expansión multimercado", href: "/#expansion" },
+        { label: "Casos y razonamiento", href: "/#casos" },
         { label: "Sobre Ronan Lavorato", href: "/#sobre-ronan" },
-        { label: "Modelos de Trabajo", href: "/pricing" },
       ],
     },
     {
-      heading: "Acción Comercial",
+      heading: "Próximo Paso",
       links: [
-        { label: "Evaluar oportunidades de crecimiento", href: "/#evaluacion" },
-        { label: "Solicitar evaluación estratégica", href: "/contact" },
-        { label: "Perspectiva y Casos", href: "/blog" },
-        { label: "Trayectoria completa", href: "/about" },
+        { label: "Quiero evaluar mi negocio", href: "/#evaluacion" },
+        { label: "Evaluación estratégica", href: "/contact" },
+        { label: "Modelos de trabajo", href: "/pricing" },
+        { label: "Análisis y casos", href: "/blog" },
       ],
     },
   ],
