@@ -10,12 +10,14 @@ import {
 } from "./seo";
 import { BLOG_POSTS } from "../data/blog-posts";
 import {
-  CASES_CONTENT,
+  DIFFERENTIAL_CONTENT,
   FINAL_CTA_CONTENT,
-  SERVICES_CONTENT,
-  METRICS_CONTENT,
-  PROBLEMS_CONTENT,
   METHODOLOGY_CONTENT,
+  METRICS_CONTENT,
+  NAVIGATION,
+  PROBLEMS_CONTENT,
+  SERVICES_CONTENT,
+  SITE_CONFIG,
 } from "../data/site-content";
 import { getDictionary } from "../data/translations";
 import { OPERATIONAL_PINS, WORLD_COUNTRY_PATHS } from "../data/world-map-paths";
@@ -67,26 +69,27 @@ test("validateContactForm validates B2B qualification fields cleanly", () => {
     website: "https://gruposur.com",
     industry: "ecommerce-d2c",
     monthlyRevenue: "25k-80k",
-    primaryChallenge: "owner-dependency",
+    primaryChallenge: "strategy-pricing-margin",
     channels: ["ecommerce", "mercadolibre"],
-    message: "Buscamos ordenar canales y mejorar conversión y recompra.",
+    message: "Buscamos evaluar precios, margen por canal y recompra.",
   });
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
 });
 
-test("SEO helpers and content structures reflect Ronan Lavorato positioning", () => {
+test("SEO helpers and 8-block Growth Sepia commercial architecture invariants", () => {
   const meta = buildPageMetadata({
-    title: "Servicios y Metodología",
-    description: "Cinco áreas de intervención en Revenue Growth.",
+    title: "Áreas y Metodología",
+    description: "Cinco áreas de intervención comercial de Growth Sepia.",
     path: "/features",
   });
-  assert.equal(meta.title, "Servicios y Metodología");
+  assert.equal(meta.title, "Áreas y Metodología");
   assert.ok(meta.alternates?.canonical?.toString().endsWith("/features"));
 
   const person = buildOrganizationJsonLd();
   assert.equal(person["@type"], "Person");
   assert.equal(person.name, "Ronan Lavorato");
+  assert.equal(SITE_CONFIG.brandName, "Growth Sepia");
 
   const serviceSchema = buildSoftwareApplicationJsonLd();
   assert.equal(serviceSchema["@type"], "ProfessionalService");
@@ -96,33 +99,38 @@ test("SEO helpers and content structures reflect Ronan Lavorato positioning", ()
   assert.equal(postLd["@type"], "BlogPosting");
   assert.equal(postLd.headline, BLOG_POSTS[0].title);
 
+  // 5-Area Interactive Orbital Selector invariants
   assert.equal(SERVICES_CONTENT.items.length, 5);
   for (const svc of SERVICES_CONTENT.items) {
     assert.equal(svc.capabilities.length, 3);
+    assert.ok(svc.diagnosticFocus.length > 10);
   }
+  assert.equal(getDictionary("es").services.items.length, 5);
+  assert.equal(getDictionary("en").services.items.length, 5);
+
+  // Block 2 (Resultados), Block 4 (Mirada), Block 5 (Metodología 4 fases), Block 8 (Evaluación)
   assert.equal(METRICS_CONTENT.stats.length, 4);
-  assert.equal(METHODOLOGY_CONTENT.steps.length, 6);
-  assert.equal(METHODOLOGY_CONTENT.process.phases.length, 4);
-  assert.ok(METHODOLOGY_CONTENT.realities.humanLimitation.highlight.length > 10);
-  assert.ok(METHODOLOGY_CONTENT.realities.familyBusiness.highlight.length > 10);
-  assert.equal(CASES_CONTENT.items.length, 5);
-  assert.equal(FINAL_CTA_CONTENT.qualificationBullets.length, 5);
-  assert.equal(getDictionary("es").methodology.steps.length, 6);
-  assert.equal(getDictionary("en").methodology.steps.length, 6);
-  assert.equal(getDictionary("es").methodology.process.phases.length, 4);
-  assert.equal(getDictionary("en").methodology.process.phases.length, 4);
-  assert.equal(getDictionary("es").cases.items.length, 5);
-  assert.equal(getDictionary("en").cases.items.length, 5);
-  assert.ok(getDictionary("es").footer.manifesto.signature.includes("Growth Sepia"));
-  assert.ok(getDictionary("en").footer.manifesto.signature.includes("Growth Sepia"));
   assert.equal(PROBLEMS_CONTENT.items.length, 4);
   assert.deepEqual(
     PROBLEMS_CONTENT.items.map((i) => i.company),
     ["Lo Que Mastica Tu Mascota", "Kodland", "Rocket Tech School", "Algonova"]
   );
-  assert.equal(getDictionary("es").services.items.length, 5);
-  assert.equal(getDictionary("en").services.items.length, 5);
+  assert.ok(DIFFERENTIAL_CONTENT.cards.strategicLens.highlight.length > 10);
+  assert.ok(DIFFERENTIAL_CONTENT.cards.humanLens.highlight.length > 10);
+  assert.equal(METHODOLOGY_CONTENT.phases.length, 4);
+  assert.deepEqual(
+    METHODOLOGY_CONTENT.phases.map((p) => p.title),
+    ["Entender", "Identificar", "Intervenir", "Evolucionar"]
+  );
+  assert.equal(getDictionary("es").methodology.phases.length, 4);
+  assert.equal(getDictionary("en").methodology.phases.length, 4);
+  assert.equal(FINAL_CTA_CONTENT.qualificationBullets.length, 5);
+  assert.deepEqual(
+    NAVIGATION.primaryLinks.map((l) => l.href),
+    ["/#resultados", "/#areas", "/#metodologia", "/#sobre-mi"]
+  );
 
+  // Preserved cartographic world map invariants
   const expectedCountryCodes = [
     "AR",
     "MX",

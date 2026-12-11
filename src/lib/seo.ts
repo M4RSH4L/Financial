@@ -72,8 +72,12 @@ export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: SITE_CONFIG.brandName,
+    name: SITE_CONFIG.founderName,
     jobTitle: SITE_CONFIG.tagline,
+    worksFor: {
+      "@type": "Organization",
+      name: SITE_CONFIG.brandName,
+    },
     description: SITE_CONFIG.defaultDescription,
     url: baseUrl,
     image: `${baseUrl}${SITE_CONFIG.portraitImage}`,

@@ -66,16 +66,16 @@ export function HeroFannedCards() {
             <div className="relative overflow-hidden rounded-2xl aspect-[4/4.6] bg-[#F5F5F7] dark:bg-[#141720]">
               <img
                 src={SITE_CONFIG.portraitImage}
-                alt={`${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`}
+                alt={`${SITE_CONFIG.founderName} — ${SITE_CONFIG.brandName}`}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pt-8 pb-3.5 text-left text-white">
                 <div className="font-display text-2xl leading-none font-normal">
-                  {SITE_CONFIG.brandName}
+                  {SITE_CONFIG.founderName}
                 </div>
                 <div className="mt-1 text-[11px] font-medium text-white/90">
-                  {hero.centerCard.role}
+                  {SITE_CONFIG.brandName} · {SITE_CONFIG.tagline}
                 </div>
               </div>
             </div>
